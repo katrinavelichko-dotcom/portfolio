@@ -102,20 +102,6 @@ form.addEventListener('submit', (event) => {
   document.getElementById('success').hidden = false;
 });
 
-// «Живая» строка на первом экране: ближайшее свободное окно (демо).
-// Окна каждые полчаса с 9:00 до 21:00, ближайшее — не раньше чем через час
-const slot = document.getElementById('slot');
-if (slot) {
-  const now = new Date();
-  let minutes = Math.ceil((now.getHours() * 60 + now.getMinutes() + 60) / 30) * 30;
-  let day = 'сегодня';
-  if (minutes < 9 * 60) minutes = 9 * 60;
-  if (minutes > 20 * 60) { minutes = 10 * 60; day = 'завтра'; }
-  const time = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
-  document.getElementById('slot-text').textContent = `Ближайшее свободное окно — ${day} в ${time}`;
-  slot.hidden = false;
-}
-
 // Плавающая кнопка «Написать» (телефон): видна между первым экраном и блоком записи
 const chat = document.getElementById('chat');
 const chatBtn = document.getElementById('chat-btn');
@@ -152,4 +138,5 @@ document.querySelectorAll('[data-demo]').forEach((link) => link.addEventListener
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2800);
 }));
+
 
