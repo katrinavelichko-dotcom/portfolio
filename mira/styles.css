@@ -257,6 +257,57 @@ small, .small { font-size: var(--t-small); line-height: 1.5; }
 .legal__note { padding: 16px 20px; background: var(--soft); color: var(--muted); margin-top: 24px !important; }
 .legal__back { margin-left: auto; }
 
+/* Разделы без своих фонов — сайт идёт одним потоком (класс look-1 на <html>) */
+/* Общее для всех трёх: разделы без своих фонов — сайт идёт одним потоком, а не слайдами */
+[class*="look-"] .why, [class*="look-"] .mood { background: none; }
+[class*="look-"] .footer__inner { background: none; color: var(--text); }
+[class*="look-"] .logo--light { color: var(--ink); }
+[class*="look-"] .footer__brand p, [class*="look-"] .footer__legal { color: var(--muted); }
+[class*="look-"] .footer__social a { background: var(--soft); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { [class*="look-"] .footer a:hover { color: var(--accent); } }
+
+.look-1 .footer__inner { padding-top: 0; }
+
+/* ===== Фирменные приёмы (классы на <html>): шапка-таблетка, закладки справа, стекло на первом экране, услуги на фото ===== */
+.sidetabs, .svc__btn { display: none; }
+
+/* Шапка-«таблетка»: скруглённая тёмно-синяя, висит над сайтом с отступами от краёв */
+@media (min-width: 901px) {
+  .fx-pill .header { top: 12px; height: 60px; margin: 12px var(--m) 0; padding: 0 10px 0 28px; border-radius: 999px; background: var(--accent); }
+  .fx-pill .logo, .fx-pill .nav a, .fx-pill .header__phone { color: var(--white); }
+  .fx-pill .header .btn { border-radius: 999px; background: var(--white); color: var(--accent); }
+}
+.fx-pill .header .btn { border-radius: 999px; }
+
+/* Закладки справа: вертикальные ярлычки, прилипшие к краю экрана */
+@media (min-width: 761px) {
+  .fx-tabs .sidetabs { position: fixed; right: 0; top: 50%; z-index: 60; display: flex; flex-direction: column; gap: 8px; transform: translateY(-50%); }
+  .fx-tabs .sidetabs a { writing-mode: vertical-rl; transform: rotate(180deg); padding: 18px 10px; border: 1px solid var(--line); border-left: 0; border-radius: 0 12px 12px 0; background: var(--bg); color: var(--ink); font-size: var(--t-small); text-decoration: none; transition: background-color .2s, color .2s; }
+}
+@media (hover: hover) and (pointer: fine) { .fx-tabs .sidetabs a:hover { background: var(--accent); color: var(--white); } }
+
+/* Стекло на фото: первый экран — фото на всю высоту, текст в матовой полупрозрачной карточке */
+@media (min-width: 761px) {
+  .fx-glass .hero { position: relative; min-height: calc(100svh - var(--header)); justify-content: flex-end; }
+  .fx-glass .hero__bg { position: absolute; inset: 0; height: 100%; }
+  .fx-glass .hero__content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; width: min(620px, calc(100% - 2 * var(--m))); margin: 0 0 clamp(32px, 5vh, 64px) var(--m); padding: clamp(28px, 3vw, 44px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; background: rgba(255, 255, 255, .55); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
+  .fx-glass .hero h1 { font-size: clamp(36px, 3.6vw, 60px); }
+  .fx-glass .hero__content > * { max-width: none; }
+  .fx-glass .hero__lead { margin: 16px 0 20px; }
+}
+
+/* Услуги на фото: название, текст и кнопка-контур прямо поверх фото */
+@media (min-width: 761px) {
+  .fx-overlay .svc__item { position: relative; overflow: hidden; color: var(--white); }
+  .fx-overlay .svc .ph { aspect-ratio: 3 / 4; }
+  /* taste-skill-ignore: затемнение снизу нужно, чтобы белый текст читался на фото */
+  .fx-overlay .svc__info { position: absolute; inset: auto 0 0 0; padding: 64px 24px 24px; background: linear-gradient(to top, rgba(20, 28, 38, .82), rgba(20, 28, 38, 0)); }
+  .fx-overlay .svc__name { margin: 0; color: var(--white); }
+  .fx-overlay .svc__desc { margin: 6px 0 16px; color: rgba(255, 255, 255, .86); font-size: var(--t-small); line-height: 1.5; }
+  .fx-overlay .svc__btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 999px; color: var(--white); font-size: var(--t-small); text-decoration: none; transition: background-color .2s, color .2s; }
+}
+@media (hover: hover) and (pointer: fine) { .fx-overlay .svc__btn:hover { background: var(--white); color: var(--ink); } }
+
 /* Ноутбук поменьше */
 @media (max-width: 1240px) {
   .header__phone { display: none; }
@@ -370,4 +421,34 @@ small, .small { font-size: var(--t-small); line-height: 1.5; }
   .table td:not(:first-child) { width: auto; text-align: left; color: var(--muted); font-size: var(--t-small); }
   .table td:nth-child(2)::before { content: "Мастер: "; }
   .table td:nth-child(3)::before { content: "Топ: "; }
+}
+
+/* Фирменные приёмы на телефоне (закладки справа на телефоне не показываем — закрывали бы текст) */
+@media (max-width: 900px) {
+  /* Шапка-таблетка */
+  .fx-pill .header { top: 8px; height: 56px; margin: 8px 12px 0; padding: 0 8px 0 20px; border-radius: 999px; background: var(--accent); }
+  .fx-pill .logo { color: var(--white); }
+  .fx-pill .header .btn { background: var(--white); color: var(--accent); }
+  .fx-pill .burger span { background: var(--white); }
+  .fx-pill .nav { inset: 72px 12px auto; border-radius: 20px; }
+}
+@media (max-width: 760px) {
+  /* Стекло на первом экране: фото на весь экран, текст в матовой карточке снизу */
+  .fx-glass .hero { position: relative; min-height: calc(100svh - 72px); justify-content: flex-end; margin-top: -64px; padding-top: 64px; }
+  .fx-glass .hero__bg { position: absolute; inset: 0; order: 0; width: 100%; height: 100%; object-position: 58% 50%; }
+  .fx-glass .hero__content { position: relative; z-index: 1; width: auto; margin: 0 12px 12px; padding: 24px 20px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 20px; background: rgba(255, 255, 255, .62); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+  .fx-glass .hero h1 { font-size: 34px; }
+  .fx-glass .hero__lead { margin: 12px 0 16px; }
+  .fx-glass .hero__promo { margin-top: 16px; }
+
+  /* Услуги на фото: лента карточек, листается пальцем вбок */
+  .fx-overlay .svc { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--m)); padding: 0 var(--m); scroll-padding: 0 var(--m); scrollbar-width: none; }
+  .fx-overlay .svc::-webkit-scrollbar { display: none; }
+  .fx-overlay .svc__item { position: relative; overflow: hidden; scroll-snap-align: start; color: var(--white); }
+  .fx-overlay .svc .ph { aspect-ratio: 3 / 4; }
+  /* taste-skill-ignore: затемнение снизу нужно, чтобы белый текст читался на фото */
+  .fx-overlay .svc__info { position: absolute; inset: auto 0 0 0; padding: 56px 18px 18px; background: linear-gradient(to top, rgba(20, 28, 38, .85), rgba(20, 28, 38, 0)); }
+  .fx-overlay .svc__name { margin: 0; color: var(--white); font-size: var(--t-h3); }
+  .fx-overlay .svc__desc { margin: 6px 0 14px; color: rgba(255, 255, 255, .88); }
+  .fx-overlay .svc__btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 999px; color: var(--white); font-size: var(--t-small); text-decoration: none; }
 }
