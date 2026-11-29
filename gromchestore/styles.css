@@ -96,7 +96,10 @@ h3 { font-size: 16px; line-height: 24px; font-weight: 500; }
 .dial { width: 100%; display: grid; gap: 8px; padding: 16px; background: var(--tile); }
 .dial-row { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
 .dial input { width: 100%; height: 24px; margin: 0; accent-color: var(--wine); cursor: pointer; }
-.dial-hint { font-size: 14px; line-height: 20px; min-height: 40px; }
+.dial-hint { font-size: 16px; line-height: 24px; min-height: 48px; }
+.dial-link { justify-self: start; font-weight: 600; }
+.lead { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.01em; max-width: 22ch; }
+.btn-big { min-height: 56px; padding: 16px 32px; font-size: 18px; }
 
 /* Входы и разделы на главной */
 .gate { grid-column: span 6; position: relative; display: block; }
@@ -129,6 +132,7 @@ h3 { font-size: 16px; line-height: 24px; font-weight: 500; }
 .rail .tile { height: calc(100svh - 240px); min-height: 480px; }
 .band { margin-top: 96px; padding: 96px var(--m); background: var(--wine); color: var(--ground); }
 .band-text { display: grid; justify-items: start; gap: 24px; max-width: 880px; }
+.band-text p, .faq details p, .info-block p, .page p, .page li, .f-legal p { max-width: 62ch; }
 .band h2 { font-size: 72px; line-height: 76px; letter-spacing: -0.03em; }
 .btn-light { background: var(--ground); color: var(--text); }
 .btn-light:hover { background: #fff; }
@@ -214,7 +218,7 @@ h3 { font-size: 16px; line-height: 24px; font-weight: 500; }
 .filters summary::-webkit-details-marker { display: none; }
 #fCount { display: none; }
 .filter-group { display: grid; gap: 8px; padding-bottom: 24px; }
-.filter-group h2 { font-size: 14px; line-height: 20px; letter-spacing: 0; font-weight: 500; }
+.filter-group h2 { font-size: 16px; line-height: 24px; letter-spacing: 0; font-weight: 500; }
 .filter-chip { min-height: 40px; padding: 8px 12px; background: var(--tile); font-size: 14px; line-height: 20px; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
 .filter-chip:hover { background: #fff; }
 .filter-chip[aria-pressed="true"] { background: var(--text); color: #fff; }
@@ -257,6 +261,7 @@ s { font-weight: 400; opacity: 0.75; }
 .gallery .detail + .detail img { transform-origin: 50% 75%; }
 .info { grid-column: 9 / span 4; position: sticky; top: 72px; display: grid; gap: 24px; }
 .info-block { display: grid; gap: 8px; }
+.info-block.small { font-size: 16px; line-height: 24px; }
 .in-cart { color: var(--wine); font-weight: 600; }
 .in-cart[hidden] { display: none; }
 .price { font-size: 24px; line-height: 32px; font-weight: 700; }
@@ -421,7 +426,9 @@ dialog::backdrop { background: rgba(22, 22, 26, 0.5); }
   .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-mid { grid-column: 1 / -1; grid-row: 1; }
   .hero-look { grid-column: span 1; grid-row: 2; height: auto; min-height: 0; }
-  .gate { grid-column: 1 / -1; margin-bottom: var(--g); }
+  /* Подпись над своим фото, а между парами заметный отступ: подпись не читается как заголовок к следующему фото */
+  .gate { grid-column: 1 / -1; display: flex; flex-direction: column-reverse; margin-bottom: 40px; }
+  .gate span { padding: 0 0 8px; }
   .sections-list { grid-column: span 6; }
   .products, .products.in-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cat-title { display: grid; }
@@ -454,7 +461,8 @@ dialog::backdrop { background: rgba(22, 22, 26, 0.5); }
   .f-col:last-child { grid-column: 1 / -1; }
   .f-legal { flex-direction: column; gap: 16px; margin-top: 16px; }
   .f-legal a { margin: 0 16px 0 0; }
-  .notice { left: 16px; right: 80px; bottom: 16px; }
+  .notice { left: 0; right: 0; bottom: 0; max-width: none; justify-content: space-between; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 31; }
+  .notice .btn { flex: none; min-height: 44px; padding: 10px 20px; }
   .to-top { right: 16px; bottom: 16px; }
 }
 

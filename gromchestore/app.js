@@ -189,7 +189,7 @@ function renderChrome() {
       <p class="footer-word" aria-hidden="true">ГРОМЧЕ</p>
     </footer>
     <button class="to-top" id="toTop" type="button" aria-label="Наверх">${ICONS.up}</button>
-    <div class="notice" id="notice" hidden><p>Сайт хранит корзину и избранное только в вашем браузере.</p><button class="btn" id="noticeOk" type="button">Понятно</button></div>
+    <div class="notice" id="notice" hidden><p>Корзина и избранное хранятся в этом браузере.</p><button class="btn" id="noticeOk" type="button">Понятно</button></div>
     <dialog class="drawer" id="cart" aria-labelledby="cartTitle">
       <div class="drawer-head"><h2 id="cartTitle">Корзина</h2><button class="close" type="button" data-close aria-label="Закрыть"><span></span><span></span></button></div>
       <div class="drawer-body" id="cartBody"></div>
