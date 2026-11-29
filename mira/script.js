@@ -78,10 +78,10 @@ phone.addEventListener('input', () => {
 
 // Отправка заявки (демо): ошибки текстом под полем, успех — по выбранному способу связи
 const successText = {
-  call: 'Администратор перезвонит вам в течение 15 минут.',
-  tg: 'Администратор напишет вам в Telegram в течение 15 минут.',
-  wa: 'Администратор напишет вам в WhatsApp в течение 15 минут.',
-  vk: 'Администратор напишет вам ВКонтакте в течение 15 минут.',
+  call: 'Администратор перезвонит вам в\u00a0течение 15 минут.',
+  tg: 'Администратор напишет вам в\u00a0Telegram в\u00a0течение 15 минут.',
+  wa: 'Администратор напишет вам в\u00a0WhatsApp в\u00a0течение 15 минут.',
+  vk: 'Администратор напишет вам ВКонтакте в\u00a0течение 15 минут.',
 };
 function setError(field, errorId, hasError) {
   field.classList.toggle('is-error', hasError);
@@ -119,6 +119,11 @@ const chatObserver = new IntersectionObserver((entries) => {
   if (hidden) toggleChat(false);
 });
 ['.hero', '.offer', '#booking', '#contacts', '.footer'].forEach((selector) => chatObserver.observe(document.querySelector(selector)));
+
+// Закладки справа прячутся, когда виден подвал
+const sidetabs = document.querySelector('.sidetabs');
+new IntersectionObserver(([entry]) => sidetabs.classList.toggle('is-hidden', entry.isIntersecting))
+  .observe(document.querySelector('.footer'));
 
 // Esc закрывает меню и список мессенджеров
 document.addEventListener('keydown', (event) => {
