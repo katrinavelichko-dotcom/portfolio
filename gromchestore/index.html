@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F1EB">
   <title>ГРОМЧЕ — магазин одежды</title>
   <meta name="description" content="Демонстрационный магазин одежды ГРОМЧЕ: футболки, брюки, свитеры, платья и аксессуары.">
   <meta name="robots" content="noindex">
   <meta property="og:title" content="ГРОМЧЕ — магазин одежды">
-  <meta property="og:image" content="images/look-1.jpg">
+  <meta property="og:image" content="https://katrinavelichko-dotcom.github.io/portfolio/gromchestore/images/look-1.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -22,7 +23,7 @@
     <section class="hero" aria-label="ГРОМЧЕ">
       <h1 class="word" id="word"><img src="images/word.webp" alt="ГРОМЧЕ" width="2400" height="500" fetchpriority="high"><canvas id="letters" aria-hidden="true"></canvas></h1>
       <div class="hero-grid">
-        <img class="hero-look" id="lookA" src="images/vol-2-a.png" alt="Девушка в бежевом свитере с малиновым шарфом" width="800" height="1200" fetchpriority="high">
+        <img class="hero-look" id="lookA" src="images/vol-2-a.webp" alt="Девушка в бежевом свитере с малиновым шарфом" width="800" height="1200" fetchpriority="high">
         <div class="hero-mid">
           <p class="lead">Магазин одежды, где вы сами решаете, насколько громко выглядеть</p>
           <a class="btn btn-big" href="catalog.html">Смотреть каталог</a>
@@ -33,7 +34,7 @@
             <a class="under dial-link" id="levelLink" href="catalog.html?level=1">Смотреть вещи с акцентом</a>
           </div>
         </div>
-        <img class="hero-look" id="lookB" src="images/vol-2-b.png" alt="Парень в оливковой рубашке и горчичных носках" width="800" height="1200">
+        <img class="hero-look" id="lookB" src="images/vol-2-b.webp" alt="Парень в оливковой рубашке и горчичных носках" width="800" height="1200">
       </div>
     </section>
 
@@ -57,8 +58,14 @@
     </section>
 
     <section class="page-section" id="faq" aria-labelledby="faqTitle">
-      <div class="section-head"><h2 class="big-head" id="faqTitle">Вопросы и ответы</h2></div>
-      <div class="grid12"><div class="faq" id="faqList"></div></div>
+      <div class="grid12 faq-grid">
+        <div class="faq-side">
+          <h2 class="big-head" id="faqTitle">Вопросы и ответы</h2>
+          <p>Не нашли ответ? Напишите нам, ответим в течение дня.</p>
+          <a class="btn btn-ghost" href="help.html#ask">Задать вопрос</a>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
     </section>
 
     <section class="band" aria-labelledby="bandTitle">

@@ -17,7 +17,7 @@ vol.value = getVolume();
 function showLooks(i) {
   [$('#lookA'), $('#lookB')].forEach((img, n) => {
     const [file, alt] = LOOKS[i][n];
-    img.src = `images/${file}.png`;
+    img.src = `images/${file}.webp`;
     img.alt = alt;
     // Через filter, а не opacity: иначе анимация появления первого экрана примет прозрачность за конечную
     if (!reduced) img.animate([{ filter: 'opacity(0)' }, { filter: 'opacity(1)' }], { duration: 300, easing: 'ease-out' });
@@ -38,7 +38,7 @@ function apply() {
 vol.addEventListener('input', apply);
 apply();
 // Заранее загружаем остальные образы, чтобы при движении шкалы они менялись сразу
-addEventListener('load', () => setTimeout(() => LOOKS.flat().forEach(([file]) => { new Image().src = `images/${file}.png`; }), 1000), { once: true });
+addEventListener('load', () => setTimeout(() => LOOKS.flat().forEach(([file]) => { new Image().src = `images/${file}.webp`; }), 1000), { once: true });
 
 // В новинках чередуем женское и мужское
 const fresh = g => PRODUCTS.filter(p => p.fresh && p.g === g);

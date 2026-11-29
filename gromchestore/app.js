@@ -397,9 +397,9 @@ function renderCart() {
     <div class="total"><span>Итого</span><span>${rub(sum + ship)}</span></div>
     <form class="form" id="orderForm" novalidate>
       ${currentUser() ? '' : '<p class="small login-hint">Есть аккаунт? <a class="under" href="profile.html">Войдите</a>, или оформите заказ без входа: он сохранится за вашей почтой.</p>'}
-      <div class="field"><label for="fName">Имя</label><input id="fName" name="name" autocomplete="name" placeholder="Анна" required><p class="error" hidden></p></div>
+      <div class="field"><label for="fName">Имя</label><input id="fName" name="name" autocomplete="name" required><p class="error" hidden></p></div>
       <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 123-45-67" required><p class="error" hidden></p></div>
-      <div class="field"><label for="fEmail">Почта</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@mail.ru" required><p class="error" hidden></p></div>
+      <div class="field"><label for="fEmail">Почта</label><input id="fEmail" name="email" type="email" autocomplete="email" required><p class="error" hidden></p></div>
       <h3>Доставка</h3>
       <p class="small">Курьер по Москве. Можно примерить вещи 15 минут и оплатить только то, что подошло.</p>
       <div class="field"><label for="fAddress">Адрес: улица, дом, квартира</label><input id="fAddress" name="address" autocomplete="street-address" placeholder="ул. Ленина, д. 5, кв. 12" required><p class="error" hidden></p></div>

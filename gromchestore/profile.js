@@ -55,6 +55,7 @@ function setMode(m) {
   $('#tabLogin').setAttribute('aria-pressed', !reg);
   $('#tabReg').setAttribute('aria-pressed', reg);
   $('#nameField').hidden = !reg;
+  $('#passHint').hidden = !reg;
   $('#title').textContent = reg ? 'Регистрация' : 'Вход';
   $('#authSubmit').textContent = reg ? 'Зарегистрироваться' : 'Войти';
   $('#aPass').autocomplete = reg ? 'new-password' : 'current-password';

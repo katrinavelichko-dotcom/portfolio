@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F1EB">
   <title>Покупателям — ГРОМЧЕ</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -61,8 +62,8 @@
         <section id="ask">
           <h2>Задать вопрос</h2>
           <form class="form" id="askForm" novalidate>
-            <div class="field"><label for="askName">Имя</label><input id="askName" autocomplete="name" placeholder="Анна" required><p class="error" hidden>Напишите имя.</p></div>
-            <div class="field"><label for="askEmail">Почта</label><input id="askEmail" type="email" autocomplete="email" placeholder="name@mail.ru" required><p class="error" hidden>Проверьте почту, например name@mail.ru.</p></div>
+            <div class="field"><label for="askName">Имя</label><input id="askName" autocomplete="name" required><p class="error" hidden>Напишите имя.</p></div>
+            <div class="field"><label for="askEmail">Почта</label><input id="askEmail" type="email" autocomplete="email" required><p class="error" hidden>Проверьте почту, например name@mail.ru.</p></div>
             <div class="field"><label for="askText">Вопрос</label><textarea id="askText" rows="4" placeholder="Например: можно ли вернуть вещь без чека?" required></textarea><p class="error" hidden>Напишите вопрос.</p></div>
             <button class="btn" type="submit">Отправить вопрос</button>
           </form>
