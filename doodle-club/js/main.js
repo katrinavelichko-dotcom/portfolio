@@ -374,6 +374,11 @@
         '<ul>' + t.incl.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' +
         '<a class="btn' + (t.dark ? ' btn--light' : '') + '" href="#" data-enroll>Выбрать тариф</a></article>';
     }).join('');
+    // ссылка вида course.html?id=…#free: карточка урока появляется после загрузки, поэтому прокручиваем к ней сами
+    if (location.hash === '#free') {
+      var freeCard = $('#free');
+      if (freeCard) setTimeout(function () { window.scrollTo({ top: freeCard.getBoundingClientRect().top + window.scrollY - 16, behavior: 'instant' }); }, 0);
+    }
     $$('[data-enroll]').forEach(function (b) { b.setAttribute('data-demo', 'Это демо: запись на курс «' + c.title + '» не отправляется.'); });
     var next = DC.courses.filter(function (x) { return x.id !== c.id && (x.dir === c.dir || x.level === c.level); }).slice(0, 2);
     $('[data-c="next"]').innerHTML = next.map(function (x) {
