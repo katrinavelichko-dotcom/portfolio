@@ -1,0 +1,1096 @@
+/* Doodle Club — общие стили трёх страниц.
+   Шрифты: Dela Gothic One (заголовки) + Onest (текст).
+   Каждый раздел — цветное поле во всю ширину, внутри одна сетка. */
+
+:root {
+  --paper: #EFEEEA;
+  --paper-2: #E2E1DC;
+  --ink: #111111;
+  --ill: #2B44E0;
+  --gd: #C9400B;
+  --mo: #C8202A;
+  --ux: #1F7A4A;
+  --td: #FFD12E;
+  --ph: #F6B3CF;
+
+  --display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --text: 'Onest', 'Arial', sans-serif;
+
+  /* пять размеров на всё */
+  --s-small: 0.875rem;                               /* 14 */
+  --s-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17–19 */
+  --s-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);   /* 20–26 */
+  --s-head: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem);      /* 40–72 */
+  --s-mega: clamp(4rem, 1rem + 10.5vw, 11.5rem);        /* 64–184 */
+
+  /* ритм: всё кратно 4 px. Поля, промежуток колонок, отступ секции и
+     внутренний отступ карточек меняются ступенями, а не плавно.
+     Правило: внутренний отступ (--pad) не больше внешнего (--gap). */
+  --m: 16px;     /* поля страницы */
+  --gap: 16px;   /* промежуток между колонками и карточками */
+  --pad: 16px;   /* внутренний отступ карточек */
+  --sec: 80px;   /* отступ секции сверху и снизу */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --nav-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--s-body)/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--td); color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.h-mega, .h-head, .h-sub {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+.h-mega { font-size: var(--s-mega); }
+.h-head { font-size: var(--s-head); }
+.h-sub { font-size: var(--s-lead); letter-spacing: -0.02em; line-height: 1.05; }
+.lead { font-size: var(--s-lead); line-height: 1.3; max-width: 34ch; }
+.small { font-size: var(--s-small); }
+
+.wrap { padding-inline: var(--m); width: 100%; max-width: 1680px; margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+/* цветные главы */
+.field { position: relative; padding-block: var(--sec); overflow: clip; }
+.f-ink { background: var(--ink); color: var(--paper); }
+.f-paper { background: var(--paper); color: var(--ink); }
+.f-ill { background: var(--ill); color: #fff; }
+.f-gd { background: var(--gd); color: #fff; }
+.f-mo { background: var(--mo); color: #fff; }
+.f-ux { background: var(--ux); color: #fff; }
+.f-td { background: var(--td); color: var(--ink); }
+.f-ph { background: var(--ph); color: var(--ink); }
+
+/* кнопки: плоские, прямые углы */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 56px; padding: 0 28px;
+  background: var(--ink); color: var(--paper);
+  font: 500 var(--s-body)/1 var(--text);
+  text-decoration: none; border: 0; border-radius: 0; cursor: pointer;
+  transition: transform 160ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease);
+  touch-action: manipulation; user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn--light { background: var(--paper); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #2a2a2a; }
+  .btn--light:hover { background: #fff; }
+}
+.link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-thickness: 4px; } }
+
+/* навигация */
+.nav {
+  position: relative; z-index: 20;
+  display: flex; align-items: center; gap: 32px;
+  height: var(--nav-h);
+}
+.nav__mark { font-family: var(--display); font-size: 1.375rem; letter-spacing: -0.03em; text-decoration: none; margin-right: auto; }
+.nav__links { display: flex; gap: 28px; }
+.nav__links a { text-decoration: none; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .nav__links a:hover { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; } }
+.nav .btn { min-height: 44px; padding: 0 20px; }
+@media (max-width: 760px) {
+  .nav { gap: 16px; }
+  .nav__links { display: none; }
+  .nav .btn { font-size: var(--s-small); padding: 0 16px; }
+}
+
+/* «работа» — рисунок студента как напечатанный лист */
+.print { background: #fff; padding: 8px; }
+.print img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* ============ ГЛАВНАЯ ============ */
+
+/* 1. Первый экран: стопка папок-направлений */
+.hero { background: var(--ink); color: var(--paper); min-height: 100svh; display: flex; flex-direction: column; overflow: clip; }
+.hero__head { text-align: center; padding-top: 64px; }
+.hero__title { font-family: var(--display); font-weight: 400; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; font-size: clamp(1.75rem, 0.6rem + 5.6vw, 6rem); max-width: 16ch; margin-inline: auto; }
+.hero__act { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: center; }
+.hero__sub { max-width: 46ch; margin: 32px auto 0; font-size: var(--s-lead); line-height: 1.3; }
+.folders { position: relative; margin-top: auto; padding-top: var(--sec); width: 100%; }
+.folder {
+  --c: var(--paper);
+  position: relative; display: block;
+  margin-top: -16px; height: 64px;
+  background: var(--c); color: var(--ink);
+  text-decoration: none;
+  transition: transform 260ms var(--ease);
+}
+.folder::before { /* ярлычок папки */
+  content: ""; position: absolute; bottom: 100%; left: var(--tab, 4%);
+  width: clamp(132px, 13vw, 212px); height: 40px;
+  background: var(--c);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+}
+.folder__name {
+  position: absolute; bottom: 100%; left: var(--tab, 4%);
+  width: clamp(132px, 13vw, 212px); height: 40px;
+  display: grid; place-items: center;
+  font-weight: 500; font-size: 1.0625rem; color: var(--tab-ink, var(--ink));
+}
+.folder:first-child { margin-top: 0; }
+.folder--front::before { display: none; }
+.folder--light { --tab-ink: #fff; }
+.folder--light .folder__count { color: #fff; }
+.folder__count { position: absolute; right: 24px; top: 16px; font-size: var(--s-small); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .folder:not(.folder--front):hover { transform: translateY(-14px); } }
+.folder--front { height: auto; min-height: 220px; padding: 40px 32px 56px; margin-top: -16px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.folder--front .lead { grid-column: 1 / 7; }
+.folder--front .front__act { grid-column: 8 / 13; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: flex-end; }
+@media (max-width: 760px) {
+  .hero__head { padding-top: 48px; }
+  .hero__sub { margin-top: 24px; padding-inline: var(--m); }
+  .folder { height: 52px; margin-top: -12px; }
+  .folder::before, .folder__name { width: 128px; height: 32px; font-size: 0.9375rem; }
+  .folder__count { display: none; }
+  .folder--front { padding: 28px 20px 40px; min-height: 0; }
+  .folder--front .lead, .folder--front .front__act { grid-column: 1 / -1; }
+  .folder--front .front__act { justify-content: flex-start; margin-top: 24px; }
+  .folder--front .btn { width: 100%; }
+}
+
+/* 2. Работы, брошенные на заголовок */
+.drop { min-height: 100svh; display: grid; place-items: center; padding-block: 120px; }
+.drop__title { text-align: center; font-size: min(12.5vw, 15rem); line-height: 0.85; position: relative; z-index: 3; pointer-events: none; }
+.drop__prints { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.drop__print {
+  position: absolute; width: clamp(152px, 20vw, 332px);
+  pointer-events: auto; cursor: pointer; text-decoration: none;
+  transform: rotate(var(--r)); transition: transform 220ms var(--ease);
+}
+.drop__print::after { content: attr(data-cap); position: absolute; left: 0; top: 100%; margin-top: 8px; font-size: var(--s-small); font-weight: 500; opacity: 0; transition: opacity 200ms var(--ease); color: #fff; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .drop__print:hover { transform: rotate(0deg) scale(1.03); }
+  .drop__print:hover::after { opacity: 1; }
+}
+.drop__note { position: absolute; left: var(--m); bottom: 32px; max-width: 40ch; z-index: 3; }
+@media (max-width: 760px) {
+  .drop { min-height: 100svh; }
+  .drop__title { font-size: 14vw; }
+  .drop__print { width: 40vw; }
+  .drop__print:nth-child(n+3) { display: none; }
+  .drop__note { right: var(--m); }
+}
+
+/* 3. Подбор профессии */
+.pick__intro { grid-column: 1 / 6; align-self: start; position: sticky; top: 32px; }
+.pick__intro p { margin-top: 24px; max-width: 34ch; }
+.pick__count { margin-top: 32px; font-family: var(--display); font-size: var(--s-lead); }
+.pick__result { margin-top: 32px; padding: 28px; background: var(--ink); color: var(--paper); transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+.pick__result[hidden] { display: none; }
+.pick__result .h-sub { margin-bottom: 12px; }
+.pick__result p { margin-bottom: 20px; }
+.pick__result .row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+/* 4. Курсы — меню в две колонки */
+.menu__head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.menu__head .lead { max-width: 36ch; }
+.menu__cat { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 88px 0 32px; }
+.menu__cat .h-sub { display: flex; align-items: center; gap: 16px; }
+.menu__cat .link { white-space: nowrap; }
+.dot { width: 0.6em; height: 0.6em; flex: none; background: var(--c); }
+.menu__items { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 64px; }
+.item { display: grid; grid-template-columns: 72px 1fr; gap: 20px; text-decoration: none; }
+.item__img { width: 72px; background: #fff; padding: 4px; transition: transform 220ms var(--ease); }
+.item__top { display: flex; justify-content: space-between; gap: 16px; font-weight: 500; line-height: 1.3; }
+.item__top span:last-child { white-space: nowrap; }
+.item p { margin-top: 8px; max-width: 46ch; }
+.item__meta { margin-top: 8px; font-size: var(--s-small); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  .item:hover .item__top span:first-child { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .item:hover .item__img { transform: rotate(-4deg) scale(1.06); }
+}
+.menu__more { margin-top: 96px; }
+@media (max-width: 760px) {
+  .menu__items { grid-template-columns: 1fr; gap: 28px; }
+  .item { grid-template-columns: 56px 1fr; gap: 16px; }
+  .item__img { width: 56px; }
+  .menu__cat { margin: 64px 0 24px; }
+}
+
+/* 5. Как устроена учёба — гармошка */
+.steps__intro { margin-bottom: 64px; align-items: end; }
+.steps__intro .h-head { grid-column: 1 / 6; }
+.steps__intro p { grid-column: 7 / 12; }
+.steps { display: flex; height: 560px; }
+.step { --c: #0F3D25; position: relative; flex: 1 1 0; min-width: 0; background: var(--c); color: #fff; transition: flex-grow 450ms var(--ease); overflow: hidden; }
+.step:nth-child(2) { --c: #1F7A4A; }
+.step:nth-child(3) { --c: #2A7A4F; }
+.step:nth-child(4) { --c: #8CCB9F; color: var(--ink); }
+.step:nth-child(5) { --c: #CDE8D4; color: var(--ink); }
+.step.is-open { flex-grow: 6; }
+.step__btn { position: absolute; inset: 0; width: 100%; background: none; border: 0; cursor: pointer; text-align: left; padding: 0; }
+.step__label { position: absolute; left: 24px; bottom: 24px; transform-origin: left bottom; transform: rotate(-90deg) translateY(100%); white-space: nowrap; font-family: var(--display); font-size: 1.25rem; letter-spacing: -0.02em; }
+.step.is-open .step__btn { display: none; }
+.step__body { position: absolute; inset: 0; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; opacity: 0; visibility: hidden; transition: opacity 250ms var(--ease) 150ms; }
+.step.is-open .step__body { opacity: 1; visibility: visible; }
+.step__text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.step__text p { max-width: 36ch; }
+.step__fig { margin: 0; min-height: 0; display: flex; flex-direction: column; }
+.step__fig > img { flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+.step__fig figcaption { margin-top: 12px; font-size: var(--s-small); }
+@media (max-width: 860px) {
+  .steps__intro .h-head, .steps__intro p { grid-column: 1 / -1; }
+  .steps__intro p { margin-top: 24px; }
+  .steps { flex-direction: column; height: auto; }
+  .step { flex: none; }
+  .step__btn { position: static; display: block; height: 64px; padding: 0 20px; }
+  .step__label { position: static; transform: none; display: flex; align-items: center; height: 64px; font-size: 1.125rem; }
+  .step__body { position: static; display: none; padding: 8px 20px 28px; grid-template-columns: 1fr; opacity: 1; visibility: visible; }
+  .step.is-open .step__body { display: grid; }
+  .step.is-open .step__btn { display: block; }
+  .step__fig > img { height: 220px; flex: none; }
+  .step__fig .zoe { height: 220px; flex: none; }
+  .step__text .h-sub { display: none; }
+  .step__body { padding-top: 4px; }
+}
+
+/* движущаяся картинка: лента зоотропа, кадр за кадром */
+.zoe { position: relative; overflow: hidden; aspect-ratio: 289 / 489; background: #f1ead2; }
+.zoe img { position: absolute; top: 0; left: 0; height: 100%; width: auto; max-width: none; animation: zoe 1.3s steps(13, jump-none) infinite; }
+@keyframes zoe { from { transform: translateX(-1.04%); } to { transform: translateX(-91.33%); } }
+.step__fig .zoe { flex: 1; min-height: 0; width: auto; align-self: flex-start; }
+
+/* 7. Карьера — мозаика разных плиток */
+.mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 96px; grid-auto-flow: dense; gap: 8px; }
+.m { padding: 24px; overflow: hidden; }
+.m--head { grid-column: span 6; grid-row: span 3; background: #222; }
+.m--photo { grid-column: span 6; grid-row: span 5; padding: 0; position: relative; }
+.m--photo img { width: 100%; height: 100%; object-fit: cover; }
+.m--photo figcaption { position: absolute; left: 0; bottom: 0; padding: 12px 16px; background: var(--ink); color: var(--paper); font-size: var(--s-small); }
+.m--fig { grid-column: span 3; grid-row: span 3; background: var(--td); color: var(--ink); }
+.m--fig b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 2rem + 3vw, 5.5rem); letter-spacing: -0.04em; line-height: 0.9; margin-bottom: 12px; }
+.m--list { grid-column: span 3; grid-row: span 3; background: var(--paper); color: var(--ink); }
+.m--list li { font-size: 1.125rem; padding: 4px 0; }
+.m--say { grid-column: span 6; grid-row: span 3; background: var(--ill); color: #fff; font-size: var(--s-lead); line-height: 1.25; }
+.m--poster { grid-column: span 6; grid-row: span 2; padding: 0; position: relative; }
+.m--poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+.m--poster figcaption { position: absolute; right: 0; bottom: 0; padding: 12px 16px; background: var(--ink); color: var(--paper); font-size: var(--s-small); }
+.m--list h3 { font-weight: 500; font-size: var(--s-body); margin-bottom: 12px; }
+.m--fig p { font-weight: 500; }
+@media (max-width: 900px) {
+  .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 8px; }
+  .m--head, .m--photo, .m--say, .m--poster { grid-column: span 2; grid-row: auto; }
+  .m--poster { aspect-ratio: 16 / 9; }
+  .m--photo { aspect-ratio: 4 / 3; }
+  .m--fig, .m--list { grid-column: span 1; grid-row: auto; }
+}
+@media (max-width: 520px) { .m--fig, .m--list { grid-column: span 2; } }
+
+/* 8. Вопросы */
+.faq__head { grid-column: 1 / 5; align-self: start; position: sticky; top: 96px; }
+.faq__head figure { margin-top: 40px; max-width: 300px; }
+.faq__head figcaption { margin-top: 12px; font-size: var(--s-small); }
+.faq__list { grid-column: 5 / 13; display: grid; gap: 8px; }
+.q { background: var(--paper-2); transition: background-color 220ms var(--ease); }
+.q summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; padding: 20px 24px; font-size: var(--s-body); font-weight: 500; line-height: 1.3; }
+.q summary::-webkit-details-marker { display: none; }
+.plus { position: relative; width: 20px; height: 20px; flex: none; }
+.plus::before, .plus::after { content: ""; position: absolute; left: 0; top: 8px; width: 16px; height: 4px; background: currentColor; transition: transform 240ms var(--ease); }
+.plus::after { transform: rotate(90deg); }
+.q[open] { background: var(--td); }
+.q[open] .plus::after { transform: rotate(0deg); }
+.q p { padding: 0 24px 28px; max-width: 56ch; }
+@media (hover: hover) and (pointer: fine) { .q:not([open]):hover { background: #dcd8ce; } }
+@media (max-width: 900px) {
+  .faq__head { grid-column: 1 / -1; position: static; margin-bottom: 40px; }
+  .faq__head figure { max-width: 200px; margin-top: 28px; }
+  .faq__list { grid-column: 1 / -1; gap: 8px; }
+  .q summary { padding: 16px 20px; min-height: 64px; }
+  .q p { padding: 0 20px 24px; }
+}
+
+/* 9. Финал: идея ещё раз, цвета наоборот */
+.close { display: flex; flex-direction: column; gap: 96px; padding-block: 24px; }
+.close .h-mega { max-width: 12ch; }
+.close__row { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+.close__row p { max-width: 38ch; font-size: var(--s-lead); line-height: 1.3; }
+@media (max-width: 760px) { .close__row .btn { width: 100%; } }
+
+/* 10. Подвал: имя первым */
+.foot { background: var(--ill); color: #fff; padding-block: var(--sec) 32px; overflow: clip; }
+.foot__mark { font-family: var(--display); font-size: clamp(3.25rem, 0.2rem + 13.4vw, 14.5rem); letter-spacing: -0.05em; line-height: 0.85; white-space: nowrap; }
+.foot__row { margin-top: 72px; }
+.foot__ways { grid-column: 1 / 6; display: grid; gap: 8px; align-content: start; }
+.foot__ways a { font-family: var(--display); font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); letter-spacing: -0.03em; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .foot__ways a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; } }
+.foot__cols { grid-column: 7 / 13; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.foot__cols h3 { font-size: var(--s-small); font-weight: 500; opacity: 0.75; margin-bottom: 12px; }
+.foot__cols li { padding: 4px 0; font-size: 0.9375rem; }
+.foot__cols a { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .foot__cols a:hover { text-decoration: underline; } }
+.foot__legal { margin-top: 96px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: var(--s-small); }
+.foot__credits { margin-top: 16px; max-width: 58ch; }
+@media (max-width: 860px) {
+  .foot__ways, .foot__cols { grid-column: 1 / -1; }
+  .foot__cols { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+}
+
+/* ============ КАТАЛОГ ============ */
+.cat-hero { padding-block: 56px 72px; }
+.cat-hero .h-mega { font-size: clamp(3.5rem, 1rem + 9vw, 10rem); }
+.cat-hero p { margin-top: 24px; }
+.filters { display: grid; gap: 20px; padding-block: 32px; }
+.fgroup { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fgroup__name { width: 128px; flex: none; font-size: var(--s-small); font-weight: 500; }
+.chip {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 20px;
+  background: var(--paper-2); border: 0; cursor: pointer; font-weight: 500;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 160ms var(--ease);
+  touch-action: manipulation;
+}
+.chip:active { transform: scale(0.97); }
+.chip .dot { width: 12px; height: 12px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .chip:not([aria-pressed="true"]):hover { background: #dcd8ce; } }
+@media (max-width: 760px) {
+  .fgroup__name { width: 100%; }
+  .chip { min-height: 40px; padding: 0 16px; }
+}
+.found { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 24px 8px; }
+.found b { font-family: var(--display); font-weight: 400; font-size: var(--s-lead); }
+
+/* список курсов + превью работы (главное движение сайта) */
+.index { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap); padding-bottom: 160px; }
+.rows { display: grid; }
+.row-c {
+  --c: var(--ink);
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: baseline;
+  padding: 28px 0 28px 28px; text-decoration: none; position: relative;
+  transition: opacity 240ms var(--ease), padding 240ms var(--ease);
+}
+.row-c + .row-c { margin-top: 4px; }
+.row-c::before { content: ""; position: absolute; left: 0; top: 36px; width: 12px; height: 12px; background: var(--c); }
+.row-c__title { font-family: var(--display); font-size: clamp(1.75rem, 1rem + 2.4vw, 3.25rem); letter-spacing: -0.035em; line-height: 1; }
+.row-c__price { font-weight: 500; white-space: nowrap; }
+.row-c__meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.row-c__thumb { display: none; }
+.rows.is-pointing .row-c { opacity: 0.32; }
+.rows.is-pointing .row-c.is-active { opacity: 1; padding-left: 40px; }
+.preview { position: sticky; top: 24px; align-self: start; }
+.preview__frame { position: relative; aspect-ratio: 3 / 4; background: var(--paper-2); }
+.preview__frame img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; opacity: 0; transition: opacity 240ms var(--ease); }
+.preview__frame img.is-on { opacity: 1; }
+.preview__frame::before { content: ""; position: absolute; inset: 0; background: #fff; }
+.preview__cap { margin-top: 12px; font-size: var(--s-small); font-weight: 500; min-height: 1.5em; }
+.empty { padding: 48px 0; }
+.empty[hidden] { display: none; }
+.empty p { margin: 16px 0 24px; max-width: 40ch; }
+@media (max-width: 900px) {
+  .index { grid-template-columns: minmax(0, 1fr); }
+  .preview { display: none; }
+  .row-c { grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 16px; padding: 24px 0; }
+  .row-c__title { overflow-wrap: anywhere; hyphens: auto; }
+  .row-c::before { display: none; }
+  .row-c__thumb { display: block; grid-row: span 2; width: 72px; background: #fff; padding: 4px; align-self: start; }
+  .row-c__title { font-size: var(--s-lead); line-height: 1.1; }
+  .row-c__meta { grid-column: 2 / 4; }
+  .rows.is-pointing .row-c { opacity: 1; padding-left: 0; }
+}
+
+/* ============ СТРАНИЦА КУРСА ============ */
+.c-hero { min-height: 88svh; display: flex; flex-direction: column; }
+.c-hero__body { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; padding-block: 48px 72px; }
+.c-hero__text { grid-column: 1 / 8; }
+.c-hero__text .h-mega { font-size: clamp(3rem, 0.8rem + 7vw, 8.5rem); }
+.c-hero__text .lead { margin-top: 32px; max-width: 38ch; }
+.c-hero__act { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.c-hero__art { grid-column: 9 / 13; position: relative; }
+.c-hero__art .print { transform: rotate(4deg); }
+.c-hero__art .print + .print { position: absolute; width: 62%; left: -34%; bottom: -10%; transform: rotate(-7deg); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-bottom: 32px; }
+.fact { padding: 20px 24px; background: rgba(255, 255, 255, 0.18); }
+.f-paper .fact, .f-td .fact, .f-ph .fact, .f-gd .fact, .f-mo .fact { background: rgba(255, 255, 255, 0.35); }
+.fact b { display: block; font-family: var(--display); font-weight: 400; font-size: var(--s-lead); letter-spacing: -0.02em; line-height: 1.1; margin-top: 8px; }
+.fact span { font-size: var(--s-small); font-weight: 500; }
+@media (max-width: 900px) {
+  .c-hero__text, .c-hero__art { grid-column: 1 / -1; }
+  .c-hero__art { width: 62%; margin: 72px 0 0 auto; }
+  .facts { grid-template-columns: 1fr 1fr; }
+}
+
+.learn { align-items: start; }
+.learn .h-head { grid-column: 1 / 6; }
+.learn ul { grid-column: 7 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.learn li { padding: 24px; background: var(--paper-2); font-size: var(--s-lead); line-height: 1.2; font-family: var(--display); letter-spacing: -0.02em; min-height: 120px; }
+@media (max-width: 900px) { .learn .h-head, .learn ul { grid-column: 1 / -1; } .learn ul { margin-top: 40px; } }
+@media (max-width: 520px) { .learn ul { grid-template-columns: 1fr; } .learn li { min-height: 0; } }
+
+.prog__head { grid-column: 1 / 6; align-self: start; position: sticky; top: 96px; }
+.prog__head p { margin-top: 24px; max-width: 30ch; }
+.prog__list { grid-column: 7 / 13; display: grid; gap: 8px; counter-reset: none; }
+.prog__list .q { background: rgba(255, 255, 255, 0.12); }
+.f-paper .prog__list .q { background: var(--paper-2); }
+.prog__list .q[open] { background: var(--paper); color: var(--ink); }
+.prog__list .q summary small { display: block; font-size: var(--s-small); font-weight: 500; opacity: 0.8; margin-bottom: 2px; }
+@media (max-width: 900px) { .prog__head { grid-column: 1 / -1; position: static; margin-bottom: 40px; } .prog__list { grid-column: 1 / -1; } }
+
+.wall { position: relative; }
+.wall__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 64px; }
+.wall__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.wall__grid figure:nth-child(1) { grid-column: 1 / 6; transform: rotate(-3deg); }
+.wall__grid figure:nth-child(2) { grid-column: 7 / 11; margin-top: 120px; transform: rotate(4deg); }
+.wall__grid figcaption { margin-top: 16px; font-weight: 500; }
+.wall__grid figure .print { transition: transform 220ms var(--ease); }
+@media (max-width: 760px) {
+  .wall__grid figure:nth-child(1) { grid-column: 1 / 9; }
+  .wall__grid figure:nth-child(2) { grid-column: 5 / 13; margin-top: 48px; }
+}
+
+.next { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.next a { display: grid; grid-template-columns: 96px 1fr; gap: 24px; align-items: center; padding: 24px; text-decoration: none; background: var(--c); color: var(--ci); transition: transform 220ms var(--ease); }
+.next img { background: #fff; padding: 4px; }
+.next b { display: block; font-family: var(--display); font-weight: 400; font-size: var(--s-lead); letter-spacing: -0.02em; line-height: 1.05; margin-top: 4px; }
+.next span { font-size: var(--s-small); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .next a:hover { transform: translateY(-4px); } }
+@media (max-width: 760px) { .next { grid-template-columns: 1fr; } }
+
+/* появление при прокрутке: контент виден и без скрипта */
+.js [data-rise] { opacity: 0; transform: translateY(24px); }
+.js [data-rise].is-in { opacity: 1; transform: none; transition: opacity 600ms var(--ease) var(--d, 0ms), transform 700ms var(--ease) var(--d, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
+  .js [data-rise] { opacity: 1; transform: none; }
+  .zoe img { transform: translateX(-1.04%); }
+}
+
+/* ярлычки папок на телефоне — в три позиции */
+@media (max-width: 760px) {
+  .folder::before, .folder__name { left: var(--tab-m, 2%); }
+}
+
+/* всплывашка для демо-ссылок */
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 50;
+  transform: translate(-50%, 0); max-width: calc(100% - 32px);
+  padding: 16px 24px; background: var(--ink); color: var(--paper); font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25); /* taste-skill-ignore: всплывашка парит над страницей */
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+.toast[hidden] { display: block; opacity: 0; visibility: hidden; transform: translate(-50%, 12px); pointer-events: none; transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s 200ms; }
+
+/* лента ремёсел */
+.hist__head { display: flex; justify-content: space-between; align-items: end; gap: 24px 64px; flex-wrap: wrap; margin-bottom: 56px; }
+.hist__head .lead { max-width: 40ch; }
+.hist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.hist__item { text-decoration: none; display: block; }
+.hist__item figure { margin: 0; }
+.hist__item figure > img, .hist__item .zoe { width: 100%; aspect-ratio: 3 / 5; object-fit: cover; display: block; transition: transform 300ms var(--ease); }
+.hist__item .zoe { aspect-ratio: 3 / 5; }
+.hist__item figcaption { margin-top: 16px; }
+.hist__item figcaption b { display: block; font-family: var(--display); font-weight: 400; font-size: var(--s-lead); letter-spacing: -0.02em; margin-bottom: 4px; }
+@media (hover: hover) and (pointer: fine) { .hist__item:hover > figure > img, .hist__item:hover .zoe { transform: translateY(-8px); } }
+@media (max-width: 760px) { .hist { grid-template-columns: 1fr 1fr; row-gap: 32px; } }
+
+/* длинные слова в названии курса — заголовок чуть меньше, чтобы слово помещалось целиком */
+.c-hero__text .h-mega.is-long { font-size: clamp(2rem, 0.4rem + 7.6vw, 7rem); }
+@media (max-width: 520px) { .c-hero__text .h-mega.is-long { font-size: 8.2vw; } }
+
+/* ====== правки после первого показа ====== */
+
+/* полоса со студенческой скидкой — на всех страницах */
+.promo {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 44px; padding: 8px var(--m);
+  background: var(--td); color: var(--ink);
+  font-weight: 500; text-align: center; text-decoration: none;
+  position: relative; z-index: 21;
+}
+.promo span { transition: transform 200ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .promo:hover span { transform: translateX(4px); } }
+
+/* первый экран */
+
+.folders__title { font-weight: 500; font-size: var(--s-body); margin-bottom: 56px; text-align: left; }
+.folder__list { position: absolute; right: 24px; top: 16px; font-size: 0.9375rem; font-weight: 500; display: none; }
+.folder--light .folder__list { color: #fff; }
+@media (min-width: 1100px) { .folder__list { display: block; } }
+@media (max-width: 760px) {
+  .hero__title { font-size: 6.5vw; max-width: none; }
+  .hero__act .btn { width: 100%; }
+  .folders__title { margin-bottom: 48px; }
+}
+
+/* «Каракули в дело»: заголовок свободен, работы по углам */
+.drop__center { position: relative; z-index: 3; text-align: center; padding-inline: var(--m); }
+.drop__title { position: static; }
+.drop__note { position: static; max-width: 40ch; margin: 32px auto 0; }
+.drop__print { width: clamp(112px, 12vw, 200px); }
+@media (max-width: 760px) {
+  .drop__print { width: 36vw; }
+  .drop__center { margin-top: 144px; }
+}
+
+/* тест на профессию */
+.quiz { grid-column: 6 / 13; align-self: start; background: var(--paper); color: var(--ink); padding: 40px; min-height: 520px; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+.quiz.is-done { background: var(--qc); color: var(--qi); }
+.quiz__q { border: 0; margin: 0; padding: 0; min-width: 0; }
+.quiz__q legend { padding: 0; margin-bottom: 28px; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); outline: none; }
+.quiz__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quiz__opt {
+  text-align: left; min-height: 76px; padding: 16px 20px; border: 0; cursor: pointer;
+  background: var(--paper-2); color: var(--ink); font: 500 var(--s-body)/1.3 var(--text);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 160ms var(--ease);
+  touch-action: manipulation;
+}
+.quiz__opt:active { transform: scale(0.98); }
+.quiz__opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .quiz__opt:hover { background: var(--ink); color: var(--paper); } }
+.quiz__back { margin-top: 24px; background: none; border: 0; cursor: pointer; padding: 0; font-weight: 500; }
+.quiz__res h3 { font-size: clamp(1.75rem, 1rem + 2vw, 3rem); outline: none; }
+.quiz__res > p { margin: 16px 0 28px; max-width: 46ch; }
+.quiz__courses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quiz__course { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: center; padding: 16px; text-decoration: none; background: rgba(255, 255, 255, 0.22); transition: transform 200ms var(--ease); }
+.quiz__course img { background: #fff; padding: 4px; }
+.quiz__course b { display: block; font-weight: 500; margin-bottom: 2px; }
+@media (hover: hover) and (pointer: fine) { .quiz__course:hover { transform: translateY(-4px); } }
+.quiz__row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.quiz.is-done .btn { background: var(--qi); color: var(--qc); }
+@media (max-width: 1000px) { .quiz { grid-column: 1 / -1; min-height: 0; } }
+@media (max-width: 600px) {
+  .quiz__opts, .quiz__courses { grid-template-columns: 1fr; }
+  .quiz__opt { min-height: 60px; }
+  .quiz__row .btn { width: 100%; }
+}
+
+/* как оплатить */
+.pay { align-items: start; }
+.pay__intro { grid-column: 1 / 6; }
+.pay__intro > p { margin-top: 24px; max-width: 38ch; }
+.pay__sticker { margin-top: 48px; background: var(--td); padding: 32px; transform: rotate(-2deg); max-width: 440px; }
+.pay__sticker b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(4rem, 2rem + 6vw, 8rem); letter-spacing: -0.05em; line-height: 0.9; margin-bottom: 16px; }
+.pay__list { grid-column: 7 / 13; display: grid; gap: 48px; padding-top: 8px; }
+.pay__list .h-sub { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); margin-bottom: 12px; }
+.pay__list p { max-width: 44ch; }
+@media (max-width: 900px) {
+  .pay__intro, .pay__list { grid-column: 1 / -1; }
+  .pay__list { margin-top: 64px; }
+}
+
+/* тарифы на странице курса */
+.tariffs { align-items: start; }
+.tariffs__intro { grid-column: 1 / 5; }
+.tariffs__intro > p { margin-top: 24px; max-width: 34ch; }
+.tariffs__student { background: var(--td); padding: 16px 20px; font-weight: 500; }
+.tariffs__list { grid-column: 5 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+.tariff { display: flex; flex-direction: column; padding: 32px; background: var(--paper-2); }
+.tariff--dark { background: var(--ink); color: var(--paper); }
+.tariff .h-sub { margin-bottom: 20px; }
+.tariff__month b { font-family: var(--display); font-weight: 400; font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem); letter-spacing: -0.04em; line-height: 1; margin-right: 8px; }
+.tariff__month + p { margin-top: 8px; }
+.tariff__student { margin-top: 16px; padding: 12px 16px; background: var(--td); color: var(--ink); align-self: flex-start; }
+.tariff__student s { opacity: 0.6; margin: 0 8px; }
+.tariff ul { margin: 24px 0 32px; display: grid; gap: 8px; flex: 1; }
+.tariff li { padding-left: 24px; position: relative; }
+.tariff li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 12px; height: 12px; background: currentColor; }
+@media (max-width: 1000px) {
+  .tariffs__intro, .tariffs__list { grid-column: 1 / -1; }
+  .tariffs__list { margin-top: 40px; }
+}
+@media (max-width: 640px) { .tariffs__list { grid-template-columns: 1fr; } .tariff .btn { width: 100%; } }
+
+.js .pay__sticker.is-in { transform: rotate(-2deg); }
+
+/* страницы курсов: бледный оттенок цвета направления вместо яркого */
+.c-hero.f-ill, .wall.f-ill { background: #DFE3FA; color: var(--ink); }
+.c-hero.f-gd, .wall.f-gd { background: #FFE3D6; color: var(--ink); }
+.c-hero.f-mo, .wall.f-mo { background: #F8DCDC; color: var(--ink); }
+.c-hero.f-ux, .wall.f-ux { background: #DAEBDF; color: var(--ink); }
+.c-hero.f-td, .wall.f-td { background: #FFF2C7; color: var(--ink); }
+.c-hero.f-ph, .wall.f-ph { background: #FBE6EF; color: var(--ink); }
+.c-hero .fact { background: rgba(255, 255, 255, 0.55); }
+.c-hero .print, .wall .print { background: #fff; }
+
+/* скрытые фильтром курсы действительно пропадают */
+.row-c[hidden] { display: none; }
+
+/* заголовки в боковых колонках не шире своей колонки */
+.prog__head .h-head, .faq__head .h-head, .tariffs__intro .h-head, .pick__intro .h-head, .pay__intro .h-head, .why__head .h-head { font-size: min(var(--s-head), 5.4vw); }
+@media (max-width: 900px) {
+  .prog__head .h-head, .faq__head .h-head, .tariffs__intro .h-head, .pick__intro .h-head, .pay__intro .h-head { font-size: var(--s-head); }
+}
+/* телефон: финальная фраза и имя в подвале помещаются в экран */
+@media (max-width: 520px) {
+  .close .h-mega { font-size: 12vw; }
+  .foot__mark { font-size: 12.5vw; }
+}
+
+.hist__item figcaption b { font-size: min(var(--s-lead), 2.6vw); }
+@media (max-width: 760px) { .hist__item figcaption b { font-size: var(--s-lead); } }
+
+.wall__grid figcaption b { display: block; margin-bottom: 4px; font-weight: 500; font-size: var(--s-lead); line-height: 1.2; }
+.wall__grid figcaption { max-width: 40ch; font-weight: 400; }
+
+/* ====== ритм и сетка ====== */
+@media (min-width: 760px) { :root { --m: 24px; --gap: 16px; --pad: 16px; --sec: 96px; } }
+@media (min-width: 1100px) { :root { --m: 32px; --gap: 24px; --pad: 24px; --sec: 112px; } }
+@media (min-width: 1440px) { :root { --m: 40px; } }
+.nav__links { gap: 24px; }
+
+/* папки первого экрана: содержимое и ярлычки стоят на колонках общей сетки */
+.folder {
+  --inner: calc(min(100%, 1680px) - 2 * var(--m));
+  --colw: calc((var(--inner) - 11 * var(--gap)) / 12);
+  --edge: calc((100% - min(100%, 1680px)) / 2 + var(--m));
+  --span: 2;
+}
+.folder::before, .folder__name {
+  left: calc(var(--edge) + var(--k, 0) * (var(--colw) + var(--gap)));
+  width: calc(var(--span) * var(--colw) + (var(--span) - 1) * var(--gap));
+  height: 40px;
+}
+.folder__count, .folder__list { right: var(--edge); top: 20px; }
+.folder--front { padding: 48px var(--edge) 64px; }
+@media (max-width: 1099px) {
+  .folder { --span: 4; }
+  .folder::before, .folder__name { left: calc(var(--edge) + var(--km, 0) * (var(--colw) + var(--gap))); }
+}
+@media (max-width: 760px) {
+  .folder { height: 48px; margin-top: -12px; }
+  .folder::before, .folder__name { height: 32px; }
+  .folder--front { padding: 32px var(--edge) 40px; }
+}
+@media (hover: hover) and (pointer: fine) { .folder:not(.folder--front):hover { transform: translateY(-16px); } }
+
+/* курсы на главной: вторая колонка начинается с 7-й колонки сетки */
+.menu__items { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px var(--gap); }
+.menu__items .item:nth-child(odd) { grid-column: 1 / 6; }
+.menu__items .item:nth-child(even) { grid-column: 7 / 13; }
+.item { gap: 16px; }
+.menu__cat { margin: 80px 0 32px; }
+.menu__more { margin-top: 80px; }
+@media (max-width: 1099px) {
+  .menu__items .item:nth-child(odd) { grid-column: 1 / 7; }
+  .menu__items .item:nth-child(even) { grid-column: 7 / 13; }
+}
+@media (max-width: 760px) {
+  .menu__items .item:nth-child(n) { grid-column: 1 / -1; }
+  .menu__items { gap: 32px var(--gap); }
+  .menu__cat { margin: 64px 0 24px; }
+  .menu__more { margin-top: 48px; }
+}
+
+/* блоки-карточки: промежуток между ними = промежуток сетки, внутри не больше */
+.mosaic, .learn ul, .tariffs__list, .facts, .next, .foot__cols, .faq__list, .prog__list { gap: var(--gap); }
+.m, .learn li, .next a, .tariff, .fact { padding: var(--pad); }
+.next a { gap: 16px; }
+.q summary { padding: 16px var(--pad); }
+.q p { padding: 0 var(--pad) var(--pad); }
+.prog__list .q summary { padding: 16px var(--pad); }
+@media (max-width: 900px) { .mosaic { gap: var(--gap); } .faq__list { gap: var(--gap); } .q summary { padding: 16px var(--pad); } .q p { padding: 0 var(--pad) var(--pad); } }
+
+/* тест: варианты ответа */
+.quiz__opts, .quiz__courses { gap: 16px; }
+.quiz__opt { padding: 16px; }
+.quiz__course { padding: 16px; }
+.pick__result { padding: 24px; }
+@media (max-width: 760px) { .quiz { padding: 24px; } }
+
+/* фильтры: подписи групп занимают 2 колонки, кнопки начинаются с 3-й */
+.filters { gap: 24px; }
+.fgroup { position: relative; gap: 16px; padding-left: calc((100% - 11 * var(--gap)) / 6 + 2 * var(--gap)); }
+.fgroup__name { position: absolute; left: 0; top: 0; height: 48px; display: flex; align-items: center; width: auto; }
+.chip { min-height: 48px; padding: 0 16px; gap: 8px; }
+@media (max-width: 760px) {
+  .fgroup { padding-left: 0; gap: 8px; }
+  .fgroup__name { position: static; height: auto; width: 100%; }
+  .chip { min-height: 40px; padding: 0 12px; }
+}
+
+/* каталог: список на колонках 1–8, превью работы на 10–12 */
+.index { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.index > div:first-child { grid-column: 1 / 9; }
+.preview { grid-column: 10 / 13; }
+.row-c { padding: 28px 0; }
+.row-c::before { left: -24px; }
+.rows.is-pointing .row-c.is-active { padding-left: 16px; }
+@media (max-width: 900px) {
+  .index > div:first-child { grid-column: 1 / -1; }
+  .row-c { padding: 24px 0; }
+}
+
+/* подвал на телефоне */
+.foot__legal { margin-top: 80px; }
+@media (max-width: 760px) { .foot__legal { margin-top: 48px; } .close { gap: 64px; } }
+
+/* маркеры списков: квадрат 8 px, текст с отступом 20 px */
+.tariff li { padding-left: 20px; }
+.tariff li::before { width: 8px; height: 8px; }
+
+/* картинка в «Вопросах» — ровно в половину колонки заголовка, по линиям сетки */
+.faq__head figure, .faq__head figure:where(*) { max-width: none; width: calc((100% - var(--gap)) / 2); }
+@media (max-width: 900px) { .faq__head figure { width: calc((100% - var(--gap)) / 2); max-width: none; } }
+/* плитки «Чему научишься» — две равные колонки, длинное слово не раздвигает сетку */
+.learn ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learn li { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 520px) { .learn ul { grid-template-columns: minmax(0, 1fr); } }
+/* факты курса: равные колонки, длинное значение переносится, а не раздвигает сетку */
+.facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact b { overflow-wrap: anywhere; }
+@media (max-width: 900px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* тест на планшете и телефоне: вступление над вопросами, а не рядом */
+@media (max-width: 1000px) { .pick__intro { grid-column: 1 / -1; position: static; margin-bottom: 48px; } }
+/* вторая работа на первом экране курса не заходит на текст */
+.c-hero__art .print + .print { left: -24%; }
+/* передняя папка всегда по высоте содержимого */
+.folder.folder--front { height: auto; }
+/* «Выбери направление»: 24 px до ярлычка (16 на телефоне) */
+.folders__title { margin-bottom: 64px; }
+@media (max-width: 760px) { .folders__title { margin-bottom: 48px; } }
+.folders__title + .folder { margin-top: 0; }
+@media (max-width: 760px) { .folder { --span: 5; } }
+
+/* ====== без картинок работ: проекты портфолио ====== */
+/* главная, список курсов: только текст */
+.item { grid-template-columns: minmax(0, 1fr); }
+/* главная: архивные картинки вместо работ */
+.drop__print img { aspect-ratio: 3 / 4; object-fit: cover; }
+.drop__print .zoe { display: block; }
+
+/* тест: курсы направления — цветные карточки без картинок */
+.quiz__course { display: block; padding: 16px; }
+.quiz__course b { display: block; margin-bottom: 4px; }
+
+/* каталог: на телефоне без миниатюр */
+@media (max-width: 900px) { .row-c { grid-template-columns: minmax(0, 1fr) auto; } .row-c__meta { grid-column: 1 / -1; } }
+/* каталог: справа карточка выбранного курса */
+.preview__frame { aspect-ratio: auto; min-height: 480px; background: none; }
+.preview__frame::before { display: none; }
+.preview__card { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; padding: var(--pad); background: var(--c); color: var(--ci); opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease), visibility 0s 240ms; }
+.preview__card.is-on { opacity: 1; visibility: visible; transition: opacity 240ms var(--ease); }
+.preview__dir { font-size: var(--s-small); font-weight: 500; }
+.preview__title { font-family: var(--display); font-size: var(--s-lead); line-height: 1.05; letter-spacing: -0.02em; }
+.preview__num { margin-top: auto; font-weight: 500; }
+.preview__num b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(4rem, 2rem + 4vw, 7rem); line-height: 0.9; letter-spacing: -0.04em; }
+.preview__card ul { display: grid; gap: 8px; }
+.preview__card li { padding-left: 20px; position: relative; }
+.preview__card li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; background: currentColor; }
+
+/* страница курса: плашка «N проектов в портфолио» вместо картинок */
+.c-hero__plaque { grid-column: 9 / 13; align-self: center; display: grid; gap: 16px; padding: 32px; background: var(--c); color: var(--ci); transform: rotate(-2deg); }
+.c-hero__plaque b { font-family: var(--display); font-weight: 400; font-size: clamp(6rem, 3rem + 7vw, 11rem); line-height: 0.85; letter-spacing: -0.05em; }
+.c-hero__plaque span { font-size: var(--s-lead); line-height: 1.2; font-weight: 500; max-width: 16ch; }
+.js .c-hero__plaque.is-in { transform: rotate(-2deg); }
+@media (max-width: 900px) { .c-hero__plaque { grid-column: 1 / -1; justify-self: start; margin-top: 48px; padding: 24px; } }
+
+/* страница курса: что будет в портфолио */
+.folio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.folio__item { grid-column: span 6; display: grid; gap: 8px; align-content: start; padding: var(--pad); background: rgba(255, 255, 255, 0.55); min-height: 176px; }
+.folio__item b { font-family: var(--display); font-weight: 400; font-size: var(--s-lead); line-height: 1.1; letter-spacing: -0.02em; }
+.folio__item span { font-size: var(--s-small); font-weight: 500; }
+.folio__item p { max-width: 44ch; }
+@media (max-width: 760px) { .folio__item { grid-column: 1 / -1; min-height: 0; } }
+
+/* похожие курсы: цветные карточки без картинок */
+.next a { grid-template-columns: minmax(0, 1fr); }
+.drop__crop { display: block; overflow: hidden; }
+/* карточки превью лежат стопкой в одной ячейке: высота по самой высокой, отступы фиксированные */
+.preview__frame { display: grid; min-height: 0; }
+.preview__card { position: static; grid-area: 1 / 1; }
+.preview__num { margin-top: 48px; }
+.preview__frame { grid-template-columns: minmax(0, 1fr); }
+.preview__title { overflow-wrap: anywhere; hyphens: auto; }
+/* в превью каталога показана только карточка выбранного курса */
+.preview__card { display: none; opacity: 1; visibility: visible; transition: none; }
+.preview__card.is-on { display: flex; }
+@media (max-width: 900px) { .c-hero__plaque { margin-top: 80px; } }
+@media (max-width: 900px) {
+  .c-hero__plaque { display: flex; align-items: center; gap: 16px; margin-top: 48px; transform: none; }
+  .js .c-hero__plaque.is-in { transform: none; }
+  .c-hero__plaque b { font-size: 4rem; }
+}
+@media (max-width: 520px) { .fact b { font-size: var(--s-body); overflow-wrap: normal; } }
+
+/* ====== доверие и правила Практикума ====== */
+.f-paper2 { background: var(--paper-2); color: var(--ink); }
+.c-hero[hidden], .facts[hidden], .c-hero__plaque[hidden], main[hidden] { display: none; }
+
+/* зоны нажатия не меньше 44 px */
+.nav__mark, .nav__links a, .lost__act .link, .hero__act .link, .c-hero__act .link, .menu__cat .link, .found .link, .foot__ways a, .foot__cols a, .foot__legal .link, .quiz__back, .story__course a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.nav .btn { min-height: 44px; }
+.foot__cols li { padding: 0; }
+
+/* меню на телефоне */
+.nav__toggle { display: none; min-height: 44px; padding: 0 16px; border: 0; background: var(--paper-2); color: var(--ink); font-weight: 500; cursor: pointer; touch-action: manipulation; }
+.hero .nav__toggle { background: var(--paper); }
+.mnav { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 32px; background: var(--ink); color: var(--paper); overflow: auto; padding-bottom: 32px; }
+.mnav[hidden] { display: none; }
+.mnav__top { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
+.mnav__top .nav__mark { color: var(--paper); }
+.mnav__close { background: var(--paper); }
+.mnav__links { display: grid; gap: 8px; }
+.mnav__links a { display: flex; align-items: center; min-height: 56px; font-family: var(--display); font-size: 2rem; letter-spacing: -0.03em; text-decoration: none; color: var(--paper); }
+.mnav__cta .btn { width: 100%; background: var(--paper); color: var(--ink); }
+.is-locked, .is-locked body { overflow: hidden; }
+@media (max-width: 760px) {
+  .nav__toggle { display: inline-flex; align-items: center; }
+  .nav > .btn { display: none; }
+}
+
+/* почему Doodle Club */
+.why { align-items: start; row-gap: 48px; }
+.why__head { grid-column: 1 / 6; position: sticky; top: 96px; }
+.why__head p { margin-top: 24px; max-width: 30ch; }
+.why__list { grid-column: 7 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.why__list li { display: grid; gap: 12px; align-content: start; padding: var(--pad); background: var(--paper-2); }
+.why__list b { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 2rem + 2.4vw, 4.5rem); line-height: 0.9; letter-spacing: -0.04em; }
+.why__list p { max-width: 40ch; }
+@media (max-width: 900px) {
+  .why__head, .why__list { grid-column: 1 / -1; }
+  .why__head { position: static; }
+}
+@media (max-width: 600px) { .why__list { grid-template-columns: minmax(0, 1fr); } }
+
+/* выпускники: цифры и истории */
+.alumni__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+.facts-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0 0 64px; }
+.facts-row > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
+.facts-row dd { margin: 0; font-family: var(--display); font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4.5rem); line-height: 0.95; letter-spacing: -0.04em; }
+.facts-row dt { font-weight: 500; max-width: 22ch; }
+.stories { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.story { grid-column: span 6; display: flex; flex-direction: column; gap: 24px; padding: var(--pad); background: var(--c); color: var(--ci); min-height: 320px; }
+.story__course { font-size: var(--s-small); font-weight: 500; }
+.story__course a { color: inherit; }
+.story blockquote { margin: 0; }
+.story blockquote p { font-family: var(--display); font-size: var(--s-lead); line-height: 1.15; letter-spacing: -0.02em; max-width: 30ch; }
+.story figcaption { margin-top: auto; display: grid; gap: 4px; }
+.story figcaption b { font-weight: 500; font-size: var(--s-lead); }
+.story i { font-style: normal; opacity: 0.8; }
+.stories--one { margin-top: var(--gap); }
+.stories--one .story { grid-column: 1 / -1; min-height: 0; }
+@media (max-width: 900px) { .facts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } }
+@media (max-width: 760px) { .story { grid-column: 1 / -1; min-height: 0; } }
+
+/* гарантии у тарифов */
+.tariffs__safe { grid-column: 5 / 13; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 24px; }
+.tariffs__safe li { padding-left: 20px; position: relative; }
+.tariffs__safe li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; background: currentColor; }
+.tariffs__safe b { font-weight: 500; }
+@media (max-width: 1000px) { .tariffs__safe { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .tariffs__safe { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* страница 404 */
+.lost { min-height: 70svh; display: grid; align-content: center; gap: 32px; padding-block: var(--sec); }
+.lost .lead { max-width: 36ch; }
+.lost__act { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+/* подпись истории прижата к низу без «auto»-отступа */
+.story { display: grid; grid-template-rows: auto auto 1fr; }
+.story figcaption { margin-top: 0; align-self: end; }
+.lost .h-mega { font-size: min(var(--s-mega), 13vw); }
+.why__list b { font-size: clamp(2rem, 1.2rem + 1.2vw, 2.5rem); }
+.why__list li { min-width: 0; }
+/* «Почему Doodle Club» — крупный список, а не карточки с иконками */
+.why__list { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.why__list li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--gap); row-gap: 8px; padding: 0; background: none; }
+.why__list b { grid-row: span 2; font-size: clamp(2.5rem, 1.4rem + 2.4vw, 4rem); }
+@media (max-width: 600px) { .why__list li { grid-template-columns: minmax(0, 1fr); } .why__list b { grid-row: auto; } }
+/* 404: заголовок и старинная камера рядом */
+.lost { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-items: center; }
+.lost > *:not(figure) { grid-column: 1 / 8; }
+.lost figure { grid-column: 9 / 13; grid-row: 1 / span 3; margin: 0; }
+.lost figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.lost figcaption { margin-top: 16px; font-size: var(--s-small); }
+@media (max-width: 760px) { .lost > *, .lost figure { grid-column: 1 / -1; grid-row: auto; } .lost figure { max-width: 240px; } }
+.story__k { font-style: normal; opacity: 0.8; }
+
+/* ====== шкала шрифтов по Практикуму ======
+   Восемь стилей. Кегли целые, интерлиньяж кратен 4 px, размеры меняются ступенями.
+   Текст: 120–145% от кегля; крупный текст плотнее. */
+:root {
+  --t-cap: 14px;  --t-cap-lh: 20px;   /* подпись */
+  --t-body: 16px; --t-body-lh: 24px;  /* основной текст */
+  --t-lead: 20px; --t-lead-lh: 28px;  /* лид */
+  --t-h3: 20px;   --t-h3-lh: 24px;    /* заголовок H3 */
+  --t-num: 36px;  --t-num-lh: 36px;   /* крупная цифра */
+  --t-h2: 32px;   --t-h2-lh: 32px;    /* заголовок H2 */
+  --t-h1: 32px;   --t-h1-lh: 32px;    /* H1 главной */
+  --t-page: 48px; --t-page-lh: 44px;  /* H1 каталога и курса */
+  --t-deco: 44px; --t-deco-lh: 44px;  /* декоративные надписи */
+  --s-small: var(--t-cap); --s-body: var(--t-body); --s-lead: var(--t-lead); --s-head: var(--t-h2); --s-mega: var(--t-page);
+}
+@media (min-width: 760px) {
+  :root { --t-body: 18px; --t-body-lh: 28px; --t-num: 48px; --t-num-lh: 48px; --t-h2: 48px; --t-h2-lh: 48px;
+    --t-h1: 64px; --t-h1-lh: 60px; --t-page: 80px; --t-page-lh: 76px; --t-deco: 88px; --t-deco-lh: 80px; }
+}
+@media (min-width: 1100px) {
+  :root { --t-lead: 24px; --t-lead-lh: 32px; --t-h3: 24px; --t-h3-lh: 28px; --t-num: 56px; --t-num-lh: 52px; --t-h2: 56px; --t-h2-lh: 52px;
+    --t-h1: 80px; --t-h1-lh: 76px; --t-page: 112px; --t-page-lh: 104px; --t-deco: 128px; --t-deco-lh: 120px; }
+}
+@media (min-width: 1440px) {
+  :root { --t-h2: 72px; --t-h2-lh: 68px; --t-h1: 96px; --t-h1-lh: 92px; --t-page: 144px; --t-page-lh: 132px; --t-deco: 176px; --t-deco-lh: 160px; }
+}
+
+body { font-size: var(--t-body); line-height: var(--t-body-lh); }
+
+/* подпись */
+.small, .folder__count, .folder__list, .drop__print::after, .item__meta, .step__fig figcaption, .m--photo figcaption, .m--poster figcaption,
+.faq__head figcaption, .foot__cols h3, .foot__legal, .foot__credits, .fgroup__name, .preview__cap, .fact span,
+.prog__list .q summary small, .next span, .preview__dir, .folio__item span, .story__course, .lost figcaption {
+  font-size: var(--t-cap) !important; line-height: var(--t-cap-lh) !important;
+}
+/* основной текст */
+.q summary, .q p, .quiz__opt, .m--list li, .m--list h3, .folders__title, .item__top, .item p, .nav__links a, .chip, .btn, .story figcaption span,
+.why__list p, .folio__item p, .tariffs__safe li, .facts-row dt, .folder__name, .row-c__price, .row-c__meta, .tariff__student, .foot__cols li, .pay__list p, .tariff li, .tariff p, .preview__card li {
+  font-size: var(--t-body) !important; line-height: var(--t-body-lh) !important;
+}
+/* лид */
+.lead, .hero__sub, .close__row p, .m--say, .c-hero__plaque span, .story figcaption b, .pay__sticker p {
+  font-size: var(--t-lead) !important; line-height: var(--t-lead-lh) !important;
+}
+/* заголовок H3 (Dela) */
+.h-sub, .pick__count, .found b, .fact b, .learn li, .next b, .hist__item figcaption b, .preview__title, .folio__item b, .story blockquote p,
+.quiz__q legend, .pay__list .h-sub, .step__label, .foot__ways a, .nav__mark, .row-c__title, .quiz__course b, .tariff .h-sub, .menu__cat .h-sub {
+  font-size: var(--t-h3) !important; line-height: var(--t-h3-lh) !important;
+}
+/* крупная цифра (Dela) */
+.m--fig b, .tariff__month b, .preview__num b, .facts-row dd, .why__list b {
+  font-size: var(--t-num) !important; line-height: var(--t-num-lh) !important;
+}
+/* H2 */
+.h-head, .quiz__res h3, .mnav__links a {
+  font-size: var(--t-h2) !important; line-height: var(--t-h2-lh) !important;
+}
+/* H1 главной и крупные акценты того же размера */
+.hero__title, .pay__sticker b {
+  font-size: var(--t-h1) !important; line-height: var(--t-h1-lh) !important;
+}
+/* H1 каталога, курса, 404 и цифра на плашке курса */
+.cat-hero .h-mega, .c-hero__text .h-mega, .lost .h-mega, .c-hero__plaque b {
+  font-size: var(--t-page) !important; line-height: var(--t-page-lh) !important;
+}
+/* декоративные надписи */
+.drop__title, .close .h-mega, .foot__mark {
+  font-size: var(--t-deco) !important; line-height: var(--t-deco-lh) !important;
+}
+/* названия курсов в каталоге на компьютере — крупнее, стилем H2 */
+@media (min-width: 901px) { .row-c__title { font-size: var(--t-num) !important; line-height: var(--t-num-lh) !important; } }
+@media (max-width: 900px) { .c-hero__plaque b { font-size: var(--t-num) !important; line-height: var(--t-num-lh) !important; } }
+
+/* длина строки 40–60 знаков */
+.q p { max-width: 52ch; }
+.pay__list p, .why__list p, .folio__item p { max-width: 48ch; }
+
+/* «Почему Doodle Club»: цифра сверху, текст под ней */
+.why__list li { grid-template-columns: minmax(0, 1fr); }
+.why__list b { grid-row: auto; }
+
+/* карточки выпускников: строки соседних карточек стоят на одной линии (subgrid) */
+.stories { row-gap: var(--gap); }
+.story { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 24px; gap: 24px; align-content: start; min-height: 0; }
+.story figcaption { align-self: start; display: grid; gap: 8px; }
+.story figcaption b { margin-bottom: 4px; }
+.story blockquote p { max-width: 28ch; }
+.stories--one .story { grid-row: auto; grid-template-rows: auto; }
+@media (max-width: 760px) { .story { grid-row: auto; grid-template-rows: auto; row-gap: 16px; } }
+/* источники картинок свёрнуты: мелкий служебный текст не спорит с основным */
+.foot__credits summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.foot__credits summary::-webkit-details-marker { display: none; }
+.foot__credits p { margin-top: 8px; max-width: 60ch; }
+.foot__credits p { font-size: var(--t-body) !important; line-height: var(--t-body-lh) !important; }
+
+/* ====== бесплатный урок ====== */
+/* тарифы: три карточки по 4 колонки, бесплатный урок первым */
+.tariffs__intro { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 24px; align-items: start; }
+.tariffs__intro .h-head { grid-column: 1 / 6; }
+.tariffs__intro > p { grid-column: 7 / 13; margin-top: 0; max-width: 52ch; }
+.tariffs__intro > .tariffs__student { grid-column: 7 / 13; justify-self: start; }
+.tariffs__list { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; }
+.tariffs__safe { grid-column: 1 / -1; }
+.tariff--free { background: #fff; }
+.tariff--free .btn { margin-top: auto; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 1099px) {
+  .tariffs__intro .h-head, .tariffs__intro > p, .tariffs__intro > .tariffs__student { grid-column: 1 / -1; }
+  .tariffs__list { grid-template-columns: minmax(0, 1fr); }
+  .tariffs__safe { grid-column: 1 / -1; }
+}
+
+/* каталог: строка курса + ссылка на бесплатный урок */
+.rows { display: grid; }
+.row-w { position: relative; }
+.row-w[hidden] { display: none; }
+.row-w + .row-w { margin-top: 4px; }
+.row-c + .row-c { margin-top: 0; }
+.row-free { position: absolute; right: 0; bottom: 20px; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.row-c { padding-right: 0; }
+.row-c__meta { padding-right: 240px; }
+.preview__card .btn { margin-top: 8px; align-self: flex-start; }
+.free-hint { margin: 0 0 24px; padding: 16px var(--pad); background: var(--td); font-weight: 500; }
+@media (max-width: 900px) {
+  .row-free { position: static; margin: -16px 0 24px; }
+  .row-c__meta { padding-right: 0; }
+}
+.tariff ul { align-content: start; }
+/* ссылка на бесплатный урок — под описанием курса, строка не вылезает из колонки */
+.rows { grid-template-columns: minmax(0, 1fr); }
+.row-c { grid-template-columns: minmax(0, 1fr) auto; }
+.row-free { position: static; margin: -20px 0 16px; }
+.row-c__meta { padding-right: 0; }
+@media (max-width: 900px) { .row-c { grid-template-columns: minmax(0, 1fr) auto; } .row-free { margin: -16px 0 16px; } }
+/* «Попробовать бесплатно» справа в строке своего курса, на одной линии с описанием */
+@media (min-width: 901px) {
+  .row-w { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gap); align-items: end; }
+  .row-free { margin: 0 0 20px; }
+}
+/* шапка на планшете: логотип, кнопка урока и «Меню» в одну строку, разделы — в меню */
+.nav__mark, .nav .btn, .nav__links a, .nav__toggle { white-space: nowrap; }
+@media (max-width: 1099px) {
+  .nav__links { display: none; }
+  .nav__toggle { display: inline-flex; align-items: center; }
+  .nav { gap: 16px; }
+}
+@media (min-width: 761px) and (max-width: 1099px) { .nav > .btn { display: inline-flex; } }
+/* заголовки в боковых колонках (5 колонок) — ступенью меньше, чтобы не упирались в соседний блок */
+.pick__intro .h-head, .prog__head .h-head, .faq__head .h-head, .pay__intro .h-head, .why__head .h-head, .tariffs__intro .h-head {
+  font-size: var(--t-num) !important; line-height: var(--t-num-lh) !important;
+}
+.quiz__res h3 { font-size: var(--t-num) !important; line-height: var(--t-num-lh) !important; }
+/* каталог: название курса во всю строку, ссылка на урок справа на линии описания (от 1280 px) */
+@media (min-width: 901px) {
+  .row-w { display: block; }
+  .row-free { margin: -20px 0 16px; }
+}
+@media (min-width: 901px) {
+  .row-w { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .row-w > .row-c { grid-area: 1 / 1 / 2 / 3; }
+  .row-free { grid-area: 1 / 2; align-self: end; margin: 0 0 20px; }
+}
+/* от 901 до 1439 px крупные надписи в узких колонках — ступень 48/48 из той же шкалы */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .row-c__title, .pick__intro .h-head, .prog__head .h-head, .faq__head .h-head, .pay__intro .h-head, .why__head .h-head, .tariffs__intro .h-head, .quiz__res h3 {
+    font-size: 48px !important; line-height: 48px !important;
+  }
+}
+/* превью курса справа — только на широких экранах; уже 1280 px список курсов во всю ширину */
+@media (max-width: 1279px) {
+  .preview { display: none; }
+  .index > div:first-child { grid-column: 1 / -1; }
+}
+/* 404: заголовок по размеру H1 главной, чтобы помещался в свои колонки */
+.lost .h-mega { font-size: var(--t-h1) !important; line-height: var(--t-h1-lh) !important; }
+.lost > *:not(figure) { grid-column: 1 / 9; }
+@media (max-width: 760px) { .lost > *:not(figure) { grid-column: 1 / -1; } }

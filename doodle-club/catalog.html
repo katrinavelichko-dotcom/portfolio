@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог курсов — Doodle Club</title>
+<meta name="description" content="Двенадцать онлайн-курсов творческих профессий: иллюстрация, графический дизайн, моушн, UX/UI, 3D, фото и видео. Фильтры по направлению, сроку и уровню.">
+<meta name="theme-color" content="#F2F0EB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="promo" href="index.html#pay">Студентам −15% на любой курс по студенческому билету <span aria-hidden="true">→</span></a>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Основное меню">
+    <a class="nav__mark" href="index.html">Doodle Club</a>
+    <div class="nav__links">
+      <a href="catalog.html" aria-current="page">Курсы</a>
+      <a href="index.html#pick">Тест на профессию</a>
+      <a href="index.html#pay">Оплата</a>
+    </div>
+    <a class="btn" href="#list">Первый урок бесплатно</a>
+  </nav>
+  <div class="cat-hero">
+    <h1 class="h-mega" data-rise>Каталог курсов</h1>
+    <p class="lead" data-rise>Шесть направлений, двенадцать программ. Наведи на курс — справа появится, что войдёт в портфолио.</p>
+  </div>
+</header>
+
+<main class="wrap" id="list">
+  <h2 class="sr">Фильтры</h2>
+  <div class="filters" role="group" aria-label="Фильтры курсов" data-rise>
+    <div class="fgroup">
+      <span class="fgroup__name" id="g-dir">Направление</span>
+      <button class="chip" type="button" data-f="dir" data-v="all" aria-describedby="g-dir">Все</button>
+      <button class="chip" type="button" data-f="dir" data-v="ill"><span class="dot" style="--c:var(--ill)"></span>Иллюстрация</button>
+      <button class="chip" type="button" data-f="dir" data-v="gd"><span class="dot" style="--c:var(--gd)"></span>Графдизайн</button>
+      <button class="chip" type="button" data-f="dir" data-v="mo"><span class="dot" style="--c:var(--mo)"></span>Моушн</button>
+      <button class="chip" type="button" data-f="dir" data-v="ux"><span class="dot" style="--c:var(--ux)"></span>UX/UI</button>
+      <button class="chip" type="button" data-f="dir" data-v="td"><span class="dot" style="--c:var(--td)"></span>3D</button>
+      <button class="chip" type="button" data-f="dir" data-v="ph"><span class="dot" style="--c:var(--ph)"></span>Фото и видео</button>
+    </div>
+    <div class="fgroup">
+      <span class="fgroup__name" id="g-len">Длительность</span>
+      <button class="chip" type="button" data-f="len" data-v="all" aria-describedby="g-len">Любая</button>
+      <button class="chip" type="button" data-f="len" data-v="s">До 4 месяцев</button>
+      <button class="chip" type="button" data-f="len" data-v="m">5–8 месяцев</button>
+      <button class="chip" type="button" data-f="len" data-v="l">9 месяцев и дольше</button>
+    </div>
+    <div class="fgroup">
+      <span class="fgroup__name" id="g-lvl">Формат</span>
+      <button class="chip" type="button" data-f="level" data-v="all" aria-describedby="g-lvl">Любой</button>
+      <button class="chip" type="button" data-f="level" data-v="zero">Профессия с трудоустройством</button>
+      <button class="chip" type="button" data-f="level" data-v="grow">Навык для себя</button>
+    </div>
+  </div>
+
+  <div class="found"><b data-found aria-live="polite">12 программ</b><button class="link small" type="button" data-reset style="background:none;border:0;cursor:pointer;padding:0">Сбросить фильтры</button></div>
+
+  <section class="index" aria-label="Список курсов">
+    <div>
+      <div class="rows" data-rows></div>
+      <div class="empty" data-empty hidden>
+        <h2 class="h-sub">Таких курсов пока нет</h2>
+        <p>Попробуй убрать один из фильтров — например, длительность.</p>
+        <button class="btn" type="button" data-reset>Показать все курсы</button>
+      </div>
+      <noscript><p>Каталог работает со включённым JavaScript. <a class="link" href="index.html#courses">Список курсов на главной</a></p></noscript>
+    </div>
+    <aside class="preview" aria-label="Выбранный курс">
+      <div class="preview__frame" data-preview></div>
+      <p class="preview__cap" data-preview-cap></p>
+    </aside>
+  </section>
+</main>
+
+<section class="field f-ink" aria-labelledby="hist-title">
+  <div class="wrap">
+    <div class="hist__head">
+      <h2 class="h-head" id="hist-title" data-rise>Ремёслам больше ста лет</h2>
+      <p class="lead" data-rise>Иллюстрация, плакат, анимация и фотография появились задолго до компьютеров. Мы учим тем же основам, только на современных инструментах.</p>
+    </div>
+    <div class="hist">
+      <a class="hist__item" href="catalog.html?dir=ill" data-rise><figure><img src="images/sketchbook.jpg" alt="Карандашные наброски путника с собакой в старом альбоме" width="1280" height="2226" loading="lazy" style="object-position:50% 18%"><figcaption><b>Иллюстрация</b>Альбом Сэнфорда Гиффорда, XIX век</figcaption></figure></a>
+      <a class="hist__item" href="catalog.html?dir=gd" data-rise><figure><img src="images/poster.jpg" alt="Старинный плакат типографских красок с яблоней и петухами" width="1280" height="1659" loading="lazy"><figcaption><b>Графдизайн</b>Плакат типографских красок, конец XIX века</figcaption></figure></a>
+      <a class="hist__item" href="catalog.html?dir=mo" data-rise><figure><div class="zoe"><img src="images/zoetrope.jpg" alt="Собака ловит мяч: кадры старинной ленты для зоотропа сменяют друг друга" width="3840" height="489" loading="lazy"></div><figcaption><b>Моушн</b>Лента для зоотропа, около 1860 года</figcaption></figure></a>
+      <a class="hist__item" href="catalog.html?dir=ph" data-rise><figure><img src="images/camera.jpg" alt="Фотограф в котелке у деревянной камеры на треноге" width="1200" height="1639" loading="lazy"><figcaption><b>Фото и видео</b>Альфред Стиглиц, автопортрет, 1886</figcaption></figure></a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">Doodle Club</p>
+    <div class="grid foot__row">
+      <div class="foot__ways">
+        <a href="#" data-demo>hello@doodle.club</a>
+        <a href="#" data-demo>Телеграм</a>
+        <a href="#" data-demo>ВКонтакте</a>
+      </div>
+      <div class="foot__cols">
+        <div><h3>Учёба</h3><ul><li><a href="catalog.html">Каталог</a></li><li><a href="index.html#pick">Тест на профессию</a></li><li><a href="index.html#how">Как учимся</a></li><li><a href="index.html#pay">Оплата</a></li></ul></div>
+        <div><h3>Направления</h3><ul><li><a href="catalog.html?dir=ill">Иллюстрация</a></li><li><a href="catalog.html?dir=gd">Графдизайн</a></li><li><a href="catalog.html?dir=mo">Моушн</a></li><li><a href="catalog.html?dir=ux">UX/UI</a></li><li><a href="catalog.html?dir=td">3D</a></li><li><a href="catalog.html?dir=ph">Фото и видео</a></li></ul></div>
+        <div><h3>Школа</h3><ul><li><a href="index.html#career">Карьера</a></li><li><a href="index.html#faq">Вопросы</a></li><li><a href="#" data-demo>Оферта</a></li></ul></div>
+      </div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Doodle Club · учебный проект, люди и цифры выдуманы</span><a href="#" class="link" data-top>Наверх</a></div>
+    <details class="foot__credits"><summary>Источники картинок</summary><p>Картинки из открытых коллекций: Sanford Robinson Gifford, «Sketchbook, page 02», Cleveland Museum of Art, CC0; Hubert Robert, «Young Artists in the Studio», The Met, CC0; «The Ault &amp; Wiborg Company», Boston Public Library, CC BY 2.0; «Zoetrope Strip, Dog Catching Ball», Cooper Hewitt, public domain; Alfred Stieglitz, «Self-Portrait with camera, tripod and pistol», 1886, Art Institute of Chicago, CC0.</p></details>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
