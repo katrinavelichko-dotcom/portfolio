@@ -120,6 +120,15 @@ const chatObserver = new IntersectionObserver((entries) => {
 });
 ['.hero', '.offer', '#booking', '#contacts', '.footer'].forEach((selector) => chatObserver.observe(document.querySelector(selector)));
 
+// Кнопка «Написать» уходит, пока листаешь вниз (не закрывает текст), и возвращается при прокрутке вверх
+let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  if (Math.abs(y - lastY) < 8) return;
+  chat.classList.toggle('is-tucked', y > lastY);
+  lastY = y;
+}, { passive: true });
+
 // Закладки справа прячутся, когда виден подвал
 const sidetabs = document.querySelector('.sidetabs');
 new IntersectionObserver(([entry]) => sidetabs.classList.toggle('is-hidden', entry.isIntersecting))
