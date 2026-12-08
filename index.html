@@ -16,12 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home/style.css?v=202612083">
+  <link rel="stylesheet" href="home/style.css?v=202612085">
 </head>
-<body>
+<body id="top">
   <a href="#main" class="skip">Перейти к содержимому</a>
 
-  <header class="bar" id="top">
+  <header class="bar">
     <a href="#top" class="logo cond" aria-label="Екатерина Величко, наверх"><svg class="logo__bird" viewBox="0 0 100 90" aria-hidden="true"><path fill="currentColor" d="M68 14 C74 14 78 18 78 23 L87 24.5 L78 27 C77 40 69 52 55 58 L20 84 C24 75 32 66 39 59 C43 46 50 32 58 22 C60 17 64 14 68 14 Z"/><circle cx="71" cy="21" r="2" fill="var(--paper)"/><path d="M61 31 C57 42 49 51 38 59" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M34 66 C50 62 68 63 94 58" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M84 60 C86 54 91 51 96 52 C94 57 90 60 84 60 Z" fill="currentColor"/></svg>Величко</a>
     <nav class="bar__nav" aria-label="Разделы">
       <a href="#raboty">Работы</a>
@@ -185,6 +185,14 @@
         <li class="step" data-reveal><h3 class="cond">Собираю</h3><p>Делаю сайт и&nbsp;проверяю на&nbsp;компьютере, планшете и&nbsp;телефоне. Ещё два круга правок.</p></li>
         <li class="step" data-reveal><h3 class="cond">Запускаю</h3><p>Публикую сайт, подключаю домен и&nbsp;передаю все файлы.</p><span class="chip">Остаток 50%</span></li>
       </ol>
+      <div class="guard" aria-labelledby="guard-title">
+        <p class="kicker" id="guard-title">Гарантии</p>
+        <ul class="guard__list">
+          <li><h3>Вторую половину платите за&nbsp;готовый сайт</h3><p>Остаток 50% вносите, только когда сайт готов и&nbsp;вам нравится.</p></li>
+          <li><h3>Месяц бесплатных исправлений</h3><p>Если после запуска что-то сломалось или отображается не&nbsp;так, исправлю бесплатно в&nbsp;течение месяца.</p></li>
+          <li><h3>Видно, как идёт работа</h3><p>Показываю результат на&nbsp;каждом этапе. Вы&nbsp;не&nbsp;ждёте вслепую.</p></li>
+        </ul>
+      </div>
     </section>
 
     <!-- Обо мне -->
@@ -227,7 +235,7 @@
           <details><summary>Сайт будет удобен на&nbsp;телефоне?</summary><p>Да. Каждый сайт проверяю на&nbsp;компьютере, планшете и&nbsp;телефоне: кнопки удобно нажимать пальцем, текст читается без увеличения.</p></details>
           <details><summary>Поможете с&nbsp;доменом и&nbsp;хостингом?</summary><p>Да, это отдельная услуга от&nbsp;1&nbsp;500&nbsp;₽: выложу сайт в&nbsp;интернет и&nbsp;подключу адрес. Домен оформляем на&nbsp;ваше имя, его стоимость (обычно несколько сотен рублей в&nbsp;год) вы оплачиваете отдельно.</p></details>
           <details><summary>Сможем потом менять тексты сами?</summary><p>Покажу, где лежат тексты и&nbsp;как их поменять. Если удобнее, правки после запуска могу делать сама.</p></details>
-          <details><summary>У&nbsp;вас пока нет отзывов. Почему вам доверять?</summary><p>Работы выше можно открыть и&nbsp;проверить на&nbsp;телефоне. Работаю по&nbsp;договору, а&nbsp;большая часть оплаты идёт после того, как вы приняли сайт. Первым трём клиентам скидка 20% за&nbsp;отзыв.</p></details>
+          <details><summary>У&nbsp;вас пока нет отзывов. Почему вам доверять?</summary><p>Работы выше можно открыть и&nbsp;проверить на&nbsp;телефоне. Работаю по&nbsp;договору, вторую половину оплаты вы&nbsp;вносите за&nbsp;готовый сайт, а&nbsp;ещё месяц после запуска бесплатно исправляю ошибки. Первым трём клиентам скидка 20% за&nbsp;отзыв.</p></details>
         </div>
       </div>
     </section>
@@ -265,6 +273,6 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="home/main.js?v=202612082" defer></script>
+  <script src="home/main.js?v=202612084" defer></script>
 </body>
 </html>

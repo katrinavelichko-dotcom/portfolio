@@ -176,6 +176,10 @@ p, dd, li, summary { text-wrap: pretty; }
 .step:last-child { border-right: 0; margin-right: 0; }
 .step h3 { font-size: 64px; }
 .step p { margin-top: 20px; }
+.guard { margin-top: 64px; padding: 40px; border-radius: 16px; background: var(--box); }
+.guard__list { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.guard h3 { font-size: 22px; line-height: 30px; font-weight: 600; }
+.guard__list p { margin-top: 8px; color: var(--muted); }
 .chip { display: inline-block; margin-top: 24px; padding: 6px 12px; border-radius: 999px; background: var(--box); color: var(--ink); font-size: 16px; line-height: 24px; font-weight: 600; }
 
 /* Обо мне */
@@ -288,6 +292,7 @@ p, dd, li, summary { text-wrap: pretty; }
   .price__term { grid-area: term; text-align: right; color: var(--muted); }
   .price--main .price__term { color: #c2bcb6; }
   .steps { grid-template-columns: 1fr 1fr; }
+  .guard__list { grid-template-columns: 1fr; gap: 24px; }
   .step:nth-child(2) { border-right: 0; margin-right: 0; }
   .step:nth-child(n+3) { margin-top: 24px; border-top: 1px solid var(--line); }
   .about { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
@@ -331,6 +336,8 @@ p, dd, li, summary { text-wrap: pretty; }
   .price--main .price__cost::after { color: #c2bcb6; }
   .prices__foot .btn { width: 100%; }
   .steps { grid-template-columns: 1fr; }
+  .guard { margin-top: 40px; padding: 24px; }
+  .guard h3 { font-size: 18px; line-height: 26px; }
   .step, .step:nth-child(2) { padding: 24px 0; margin: 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .step:nth-child(n+3) { margin-top: 0; border-top: 0; }
   .step h3 { font-size: 48px; }
