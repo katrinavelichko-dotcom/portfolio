@@ -137,6 +137,19 @@ function setupBar() {
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
+/* Кнопки «Наверх»: прокрутка скриптом, потому что встроенные браузеры (Telegram, Instagram) не всегда понимают ссылку #top */
+function setupTop() {
+  document.querySelectorAll('a[href="#top"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+      setTimeout(() => { if (window.scrollY > 0) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }, 900);
+      history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+}
+
 function setupMotion() {
   if (!window.gsap) return; // без GSAP сайт просто виден целиком
   const mm = gsap.matchMedia();
@@ -161,4 +174,5 @@ fillLinks();
 setupMenu();
 setupWrite();
 setupBar();
+setupTop();
 setupMotion();
