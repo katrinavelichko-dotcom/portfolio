@@ -137,27 +137,8 @@ function setupBar() {
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
-/* Разбить фразу «Обо мне» на слова для подсветки по одному */
-function splitWords(el) {
-  const walk = (node) => {
-    [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/( )/).forEach((part) => {
-          if (part === ' ') frag.append(' ');
-          else if (part) { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); }
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) walk(n);
-    });
-  };
-  walk(el);
-  return el.querySelectorAll('.w');
-}
-
 function setupMotion() {
   if (!window.gsap) return; // без GSAP сайт просто виден целиком
-  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -172,31 +153,6 @@ function setupMotion() {
     if (photo) tl.fromTo(photo, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3 }, .15)
       .from(photo.querySelector('img'), { scale: 1.12, duration: 1.6 }, .15);
     tl.from('[data-hero]', { y: 24, opacity: 0, duration: .9, stagger: .08 }, .3);
-
-    if (!window.ScrollTrigger) return;
-
-    /* Блоки при прокрутке: поднимаются на 32 px и проявляются, один раз */
-    gsap.utils.toArray('[data-reveal]').forEach((el) => {
-      gsap.from(el, {
-        y: 32, opacity: 0, duration: .8, ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-      });
-    });
-
-    /* Фраза «Обо мне»: слова загораются по одному */
-    document.querySelectorAll('[data-words]').forEach((el) => {
-      const words = splitWords(el);
-      gsap.fromTo(words, { opacity: .25 }, {
-        opacity: 1, ease: 'none', stagger: .1,
-        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: .6 },
-      });
-    });
-
-    /* Строки цен заезжают по очереди */
-    gsap.from('.price', {
-      y: 24, opacity: 0, duration: .7, ease: 'expo.out', stagger: .05,
-      scrollTrigger: { trigger: '.prices', start: 'top 85%', once: true },
-    });
   });
 }
 
