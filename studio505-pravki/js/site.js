@@ -3,6 +3,7 @@
    логотип «студия 505» на каждой странице, синий подвал из базового варианта, люди театра внутри «о студии». */
 
 const NAV = [
+  ['афиша', 'index.html#afisha', 'afisha'],
   ['репертуар', 'spektakli.html', 'shows'],
   ['о студии', 'o-teatre.html', 'about'],
   ['адрес', 'kak-dobratsya.html', 'route'],
@@ -11,6 +12,8 @@ const NAV = [
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const byName = () => Object.fromEntries(PEOPLE.map((p) => [p.name, p]));
 const showUrl = (id) => `spektakl.html?id=${id}`;
+/* метка «премьера» у спектаклей с premiere: true (все, кроме «Диссипации», правки 09.12) */
+const PREMIERE = (s) => (s?.premiere ? '<span class="premiere">премьера</span>' : '');
 const personUrl = (id) => `o-teatre.html#${id}`;
 /* логотип: цифры той же высоты, что и строчные буквы «студия» (правка заказчика) */
 const LOGO = 'студия <span class="num">505</span>';
@@ -80,8 +83,8 @@ function renderFooter(el) {
   <div class="ft-grid">
     <a class="ft-name" href="index.html" aria-label="студия 505, на главную">${LOGO}</a>
     <div class="ft-col">
-      <a class="ft-mail" href="mailto:${SITE.email}">${esc(SITE.email)}</a>
-      <a href="${SITE.maps}" target="_blank" rel="noopener">${esc(SITE.address)}</a>
+      <a class="ft-addr" href="${SITE.maps}" target="_blank" rel="noopener">${esc(SITE.address)}</a>
+      <a href="mailto:${SITE.email}">${esc(SITE.email)}</a>
     </div>
     <div class="ft-col">
       <a class="ft-social" href="${SITE.taplink}" target="_blank" rel="noopener">Наши соцсети ↗</a>
@@ -158,7 +161,7 @@ function rowHTML(ev, key) {
     <p class="row-when"><span class="row-date">${esc(ev.date)}</span><span class="row-time">${esc(ev.time)} <span class="row-wd">· ${esc(WEEKDAYS[ev.wd] || ev.wd)}</span></span></p>
     ${pic ? `<a class="row-pic" href="${showUrl(ev.show)}" tabindex="-1" aria-hidden="true">${photoTag(pic, s)}</a>` : ''}
     <div class="row-main">
-      <h3 class="row-title"><a href="${showUrl(ev.show)}"><span>${esc(s.title)}</span></a></h3>
+      <h3 class="row-title"><a href="${showUrl(ev.show)}"><span>${esc(s.title)}</span></a></h3>${PREMIERE(s)}
       ${dir ? `<p class="row-dir">${esc(dir[0])}: ${esc(dir[1].join(', '))}</p>` : ''}
       <p class="row-sub">${esc(s.sub)}</p>
       <div class="ev-actions">
@@ -181,8 +184,7 @@ function renderAfisha(el) {
       ${months.map((mo, m) => `<button class="tab" type="button" role="tab" id="tab-${m}" aria-controls="month-${m}" aria-selected="${m === 0}" tabindex="${m === 0 ? 0 : -1}">${esc(mo.month)}</button>`).join('')}
     </div>
     ${months.map((mo, m) => `<div class="rows" role="tabpanel" id="month-${m}" aria-labelledby="tab-${m}"${m ? ' hidden' : ''}>
-      ${mo.events.map((ev, i) => rowHTML(ev, `${m}-${i}`)).join('')}</div>`).join('')}
-    <p class="note">Даты показаны для примера.</p>`;
+      ${mo.events.map((ev, i) => rowHTML(ev, `${m}-${i}`)).join('')}</div>`).join('')}`;
   const tabs = [...el.querySelectorAll('.tab')];
   const select = (t, focus) => {
     tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
@@ -198,18 +200,80 @@ function renderAfisha(el) {
   bindCast(el);
 }
 
-/* ---------- лента спектаклей сбоку на чёрной главной: бесконечно едет вверх, на телефоне — влево.
-   Останавливается под курсором и при фокусе; при «меньше движения» стоит и листается рукой ---------- */
+/* ---------- лента спектаклей на чёрной главной: едет сама (на компьютере вверх, на телефоне влево)
+   и двигается рукой: мышкой, колёсиком, пальцем (правки 09.12). После касания через 2 с снова едет сама.
+   При «меньше движения» стоит и двигается только рукой ---------- */
 function renderRibbon(el) {
   const items = SHOW_ORDER.map((id) => {
     const s = SHOWS[id];
-    return `<a class="rb-card" href="${showUrl(id)}">
+    return `<a class="rb-card" href="${showUrl(id)}" draggable="false">
       <span class="rb-pic">${s.photos?.length ? photoTag(s.photos[0], s, false, true) : ''}</span>
-      <span class="rb-title">${esc(s.title)}</span>
+      <span class="rb-title">${esc(s.title)}</span>${PREMIERE(s)}
     </a>`;
   }).join('');
   // вторая копия только для бесшовного круга: скрыта от экранного диктора и клавиатуры
   el.innerHTML = `<div class="rb-track"><div class="rb-set">${items}</div><div class="rb-set" aria-hidden="true">${items.replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
+  el.querySelectorAll('img').forEach((i) => i.setAttribute('draggable', 'false'));
+
+  const track = el.querySelector('.rb-track');
+  const phone = matchMedia('(max-width: 760px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = 0, last = performance.now(), hover = false, resumeAt = 0;
+  let drag = null; // { start, from, moved, id }
+  const speed = () => (phone.matches ? 36 : 28); // пикселей в секунду
+  const loop = () => (phone.matches ? track.scrollWidth : track.scrollHeight) / 2;
+  const apply = () => {
+    const L = loop();
+    if (L > 0) pos = ((pos % L) + L) % L;
+    track.style.transform = phone.matches ? `translate3d(${-pos}px,0,0)` : `translate3d(0,${-pos}px,0)`;
+  };
+  const tick = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    if (!reduce && !drag && !hover && t > resumeAt) pos += speed() * dt;
+    apply();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const pause = (ms = 2000) => { resumeAt = performance.now() + ms; };
+  const coord = (e) => (phone.matches ? e.clientX : e.clientY);
+
+  el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+  el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; pause(600); } });
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    drag = { start: coord(e), from: pos, moved: 0, id: e.pointerId, captured: false };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = coord(e) - drag.start;
+    drag.moved = Math.max(drag.moved, Math.abs(d));
+    if (drag.moved > 6 && !drag.captured) { el.setPointerCapture(e.pointerId); drag.captured = true; el.classList.add('is-drag'); }
+    if (drag.captured) pos = drag.from - d;
+  });
+  const end = () => {
+    if (!drag) return;
+    const wasDrag = drag.moved > 6;
+    drag = null;
+    el.classList.remove('is-drag');
+    pause();
+    // после перетаскивания не открываем спектакль случайным щелчком
+    if (wasDrag) {
+      const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+      el.addEventListener('click', stop, { capture: true, once: true });
+      setTimeout(() => el.removeEventListener('click', stop, { capture: true }), 80);
+    }
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  // колёсико мыши крутит ленту на компьютере
+  el.addEventListener('wheel', (e) => {
+    if (phone.matches) return;
+    e.preventDefault();
+    pos += e.deltaY;
+    pause();
+  }, { passive: false });
+  addEventListener('resize', apply);
 }
 
 /* ---------- репертуар: как у пространства «Внутри» — афиша слева, справа название, линия, режиссёр ---------- */
@@ -221,7 +285,7 @@ function renderShowsList(el) {
     <article class="rep">
       <a class="rep-pic" href="${showUrl(id)}" tabindex="-1" aria-hidden="true">${s.photos?.length ? photoTag(s.photos[0], s) : ''}</a>
       <div class="rep-info">
-        <h2 class="rep-title"><a href="${showUrl(id)}">${esc(s.title)}</a></h2>
+        ${PREMIERE(s)}<h2 class="rep-title"><a href="${showUrl(id)}">${esc(s.title)}</a></h2>
         <p class="rep-sub">${esc(s.sub)}</p>
         ${dir ? `<p class="rep-dir"><b>${esc(dir[0])}</b> ${esc(dir[1].join(', '))}</p>` : ''}
       </div>
@@ -236,7 +300,9 @@ function renderShowPage(el) {
   const sid = SHOWS[id] ? id : SHOW_ORDER[0];
   const s = SHOWS[sid];
   document.title = `${s.title} · студия 505`;
-  document.querySelector('[data-show-title]').textContent = s.title;
+  const h1 = document.querySelector('[data-show-title]');
+  h1.textContent = s.title;
+  if (s.premiere) h1.insertAdjacentHTML('beforebegin', PREMIERE(s));
   const dates = AFISHA.flatMap((mo) => mo.events).filter((e) => e.show === sid);
   const pairs = (list) => list.map(([r, ppl]) =>
     `<div><dt>${esc(r)}</dt><dd>${ppl.map(personLink).join(', ')}</dd></div>`).join('');
@@ -277,7 +343,6 @@ function renderShowPage(el) {
   <section class="sp-dates wrap" aria-labelledby="dates-h">
     <h2 class="heading-2" id="dates-h">ближайшие даты</h2>
     <div class="rows">${dates.length ? dates.map((ev, i) => rowHTML(ev, `d${i}`)).join('') : emptyRows('Новые даты скоро появятся в телеграме студии.')}</div>
-    <p class="note">Даты показаны для примера.</p>
   </section>`;
 
   // миниатюра и большое фото меняются местами, без анимации (правка: без плавных переходов)
@@ -320,7 +385,7 @@ function renderPeople(grid, dialog) {
       <div class="card-pic ph">${p.photo ? `<img src="${p.photo}" alt="${esc(p.name)}" width="853" height="1280">` : `<b role="img" aria-label="Фото: ${esc(p.name)}">${esc(initials(p.name))}</b>`}</div>
       <div class="card-info">
         <h2 class="card-name" id="card-name">${esc(p.name)}</h2>
-        ${works.length ? `<ul class="card-works" aria-label="Спектакли">${works.map((w) =>
+        ${works.length ? `<p class="card-k">Спектакли</p><ul class="card-works">${works.map((w) =>
           `<li>${w.href ? `<a href="${w.href}">${esc(w.title)}</a>` : `<span>${esc(w.title)}</span>`}</li>`).join('')}</ul>`
           : p.note ? `<p class="card-note">${esc(p.note)}</p>` : '<p class="body-3 soft">Спектакли скоро появятся.</p>'}
       </div>`;

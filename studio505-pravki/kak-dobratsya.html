@@ -16,7 +16,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body data-page="route" id="top">
@@ -28,38 +27,33 @@
     <h1 class="page-title" id="h1">адрес</h1>
   </section>
 
-  <section class="visit wrap" aria-label="Карта и адрес">
-    <div class="visit-mapbox">
-      <div class="visit-map" data-map role="region" aria-label="Карта: студия 505, Воротниковский переулок, 7 ст3"></div>
-      <a class="visit-ya" href="https://yandex.ru/maps/?pt=37.600208,55.770011&z=17&l=map" target="_blank" rel="noopener">открыть в Яндекс Картах ↗</a>
-    </div>
-    <div class="visit-info">
-      <p class="visit-addr">Москва, Воротниковский переулок,&nbsp;7&nbsp;ст3</p>
-      <ul class="metro" aria-label="Как дойти от метро">
-        <li><span class="dot" style="background:#4FB04F" aria-hidden="true"></span>7 минут пешком от м.&nbsp;Маяковская (выход №&nbsp;2)</li>
-        <li><span class="dot" style="background:#943E90" aria-hidden="true"></span>10 минут пешком от м.&nbsp;Пушкинская (выход №&nbsp;2)</li>
-      </ul>
-      <div class="visit-contacts">
-        <h2 class="visit-k">контакты</h2>
-        <a class="visit-mail" href="mailto:studio505.team@gmail.com">studio505.team@gmail.com</a>
-        <p class="soft">для коллабораций и сотрудничества</p>
-        <a class="visit-social" href="https://taplink.cc/505.std" target="_blank" rel="noopener">Наши соцсети ↗</a>
-        <p class="visit-nicks"><a href="https://t.me/theatrestudio505" target="_blank" rel="noopener">@theatrestudio505</a> <a href="https://www.instagram.com/505.std/" target="_blank" rel="noopener">@505.std</a></p>
-      </div>
-    </div>
+  <section class="visit wrap" aria-label="Адрес и как дойти">
+    <p class="visit-addr">Москва, Воротниковский переулок,&nbsp;7&nbsp;ст3</p>
+    <ul class="metro" aria-label="Как дойти от метро">
+      <li><span class="dot" style="background:#4FB04F" aria-hidden="true"></span>7 минут пешком от м.&nbsp;Маяковская (выход №&nbsp;2)</li>
+      <li><span class="dot" style="background:#943E90" aria-hidden="true"></span>10 минут пешком от м.&nbsp;Пушкинская (выход №&nbsp;2)</li>
+    </ul>
   </section>
 
   <section class="video-wrap wrap" aria-labelledby="video-h">
-    <h2 class="heading-2" id="video-h">как пройти от ворот</h2>
-    <div class="video-ph" role="img" aria-label="Видео от ворот до студии появится позже">
+    <h2 class="heading-2" id="video-h">как пройти от шлагбаума</h2>
+    <div class="video-ph" role="img" aria-label="Видео от шлагбаума до студии появится позже">
       <span class="play" aria-hidden="true"></span>
-      <b>От ворот до студии</b>
+      <b>От шлагбаума до студии</b>
       <span>видео скоро появится</span>
+    </div>
+  </section>
+
+  <section class="visit-contacts wrap" aria-labelledby="contacts-h">
+    <h2 class="heading-2" id="contacts-h">контакты</h2>
+    <div class="contacts-row">
+      <div><p class="visit-k">почта</p><a class="visit-mail" href="mailto:studio505.team@gmail.com">studio505.team@gmail.com</a></div>
+      <div><a class="visit-social" href="https://taplink.cc/505.std" target="_blank" rel="noopener">Наши соцсети ↗</a>
+        <p class="visit-nicks"><a href="https://t.me/theatrestudio505" target="_blank" rel="noopener">@theatrestudio505</a> <a href="https://www.instagram.com/505.std/" target="_blank" rel="noopener">@505.std</a></p></div>
     </div>
   </section>
 </main>
 <footer class="site-footer" data-footer></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/dev.js"></script>
 <script src="js/site.js"></script>
