@@ -480,3 +480,19 @@ p,li,dd,blockquote{text-wrap:pretty}
   .btn,.card-close,.sp-thumb,.burger i,.nav a::after,.person .ph,.ft-partner img,.row-pic img,.rep-pic img{transition-property:opacity,background-color,color,border-color,box-shadow}
   .btn:active,.card-close:active,.sp-thumb:active,.person:active .ph{transform:none}
 }
+
+.premiere {
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.rb-card .premiere {
+  color: var(--paper);
+  border-color: rgba(247, 247, 244, .55);
+}
